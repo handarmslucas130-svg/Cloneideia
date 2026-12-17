@@ -7,8 +7,8 @@ var movement := PlayerMovement.new()
 var state_machine := PlayerStateMachine.new()
 var is_running := false
 
-@onready var sprite: Sprite2D = $Sprite2D
-@onready var collision: CollisionShape2D = $CollisionShape2D
+@onready var sprite: Sprite2D = get_node_or_null("Sprite2D")
+@onready var collision: CollisionShape2D = get_node_or_null("CollisionShape2D")
 
 func _ready() -> void:
 	add_child(movement)

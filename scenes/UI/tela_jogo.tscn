@@ -86,9 +86,13 @@ mouse_filter = 2
 [node name="Mundo" type="Node2D" parent="."]
 script = ExtResource("3_mundo")
 
-[node name="Player" type="Node2D" parent="Mundo"]
+[node name="Player" type="CharacterBody2D" parent="Mundo"]
 position = Vector2(200, 200)
 script = ExtResource("20_player")
+
+[node name="Camera2D" type="Camera2D" parent="Mundo/Player"]
+zoom = Vector2(1, 1)
+position_smoothing_enabled = true
 
 [node name="HUD" type="Control" parent="."]
 script = ExtResource("18_touch")
