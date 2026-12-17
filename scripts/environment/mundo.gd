@@ -73,6 +73,23 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 	var origin := Vector2(coord.x * CHUNK_SIZE.x, coord.y * CHUNK_SIZE.y)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(coord)
+
+	# terreno com TileMapLayer
+	var tilemap := TileMapLayer.new()
+	var tileset := TileSet.new()
+	var source := TileSetAtlasSource.new()
+	var grass_tex: Texture2D = load("res://assets/tilesets/terreno/grama.png")
+	if grass_tex:
+		source.texture = grass_tex
+		source.texture_region_size = Vector2i(32, 32)
+		source.create_tile(Vector2i(0, 0))
+		tileset.add_source(source, 0)
+		tilemap.tile_set = tileset
+		for x in range(0, int(CHUNK_SIZE.x) / 32):
+			for y in range(0, int(CHUNK_SIZE.y) / 32):
+				tilemap.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
+	tilemap.position = origin
+	container.add_child(tilemap)
 	# trees
 	for i in range(12):
 		var pos := origin + Vector2(rng.randf_range(40, CHUNK_SIZE.x - 40), rng.randf_range(40, CHUNK_SIZE.y - 40))
