@@ -177,8 +177,5 @@ func _update_scale() -> void:
 	var vp := get_viewport_rect().size
 	if vp.x <= 0 or vp.y <= 0:
 		return
-	var sx := vp.x / BASE_SIZE.x
-	var sy := vp.y / BASE_SIZE.y
-	var s := minf(sx, sy)
-	scale = Vector2(s, s)
-	pivot_offset = Vector2.ZERO
+	# Keep original layout; rely on anchors instead of global scaling.
+	scale = Vector2.ONE
