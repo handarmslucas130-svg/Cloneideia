@@ -92,19 +92,18 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 	for n in vila:
 		container.add_child(n)
 	# castles in this chunk
-	var idx := 0
-	for pos in _castle_positions:
+	for i in range(_castle_positions.size()):
+		var pos: Vector2 = _castle_positions[i]
 		if _chunk_coord(pos) == coord:
 			var castelo = CENA_CASTELO.instantiate()
 			castelo.position = pos
 			castelo.scale = Vector2.ONE * 0.08
-			castelo.castle_name = "Castelo %d" % (idx + 1)
-			castelo.castle_level = min(10 + idx * 10, 1000)
+			castelo.castle_name = "Castelo %d" % (i + 1)
+			castelo.castle_level = min(10 + i * 10, 1000)
 			castelo.castle_owner = "Boss NPC"
 			castelo.popup_path = NodePath("HUD/CastlePopup")
 			castelo.add_to_group("interactable")
 			container.add_child(castelo)
-		idx += 1
 	return container
 
 func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> Node2D:
