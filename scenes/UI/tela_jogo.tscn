@@ -100,6 +100,9 @@ position = Vector2(200, 200)
 script = ExtResource("20_player")
 
 [node name="Camera2D" type="Camera2D" parent="Mundo/Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+zoom = Vector2(1, 1)
 zoom = Vector2(1, 1)
 position_smoothing_enabled = true
 

@@ -56,6 +56,15 @@ func _atualizar_chunks() -> void:
 				var chunk := _gerar_chunk(coord)
 				_loaded_chunks[coord] = chunk
 				add_child(chunk)
+	# camera limits by loaded area
+	if _player:
+		var cam = _player.get_node_or_null("Camera2D")
+		if cam:
+			cam.limit_left = (center.x - VIEW_RADIUS) * int(CHUNK_SIZE.x)
+			cam.limit_top = (center.y - VIEW_RADIUS) * int(CHUNK_SIZE.y)
+			cam.limit_right = (center.x + VIEW_RADIUS + 1) * int(CHUNK_SIZE.x)
+			cam.limit_bottom = (center.y + VIEW_RADIUS + 1) * int(CHUNK_SIZE.y)
+
 	# unload
 	var to_remove := []
 	for coord in _loaded_chunks.keys():
