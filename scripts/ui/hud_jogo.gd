@@ -253,17 +253,29 @@ func _update_moedas() -> void:
 
 func _on_gacha_pressed() -> void:
 	var texto := get_node_or_null("HUD/ShopPanel/Texto") as Label
-	var f := FileAccess.open("res://data/habilidades.json", FileAccess.READ)
-	if f == null:
+	var dir := DirAccess.open("res://assets/characters/profiles")
+	if dir == null:
 		if texto:
 			texto.text = "Gacha indisponível."
 		return
-	var parsed = JSON.parse_string(f.get_as_text())
-	if not (parsed is Array) or parsed.is_empty():
+	dir.list_dir_begin()
+	var arquivos: Array[String] = []
+	var arquivo := dir.get_next()
+	while arquivo != "":
+		if not dir.current_is_dir():
+			var ext := arquivo.get_extension().to_lower()
+			if ext == "jpg" or ext == "jpeg" or ext == "png":
+				arquivos.append(arquivo)
+		arquivo = dir.get_next()
+	dir.list_dir_end()
+	if arquivos.is_empty():
 		if texto:
 			texto.text = "Gacha indisponível."
 		return
-	var idx: int = randi() % parsed.size()
-	var classe: Dictionary = parsed[idx]
+	var sorteado: String = arquivos[randi() % arquivos.size()]
+	var nome_carta: String = sorteado.get_basename()
+	var cartas: Array = get_meta("cartas", [])
+	cartas.append(nome_carta)
+	set_meta("cartas", cartas)
 	if texto:
-		texto.text = "Gacha: você tirou %s!" % str(classe.get("classe", "desconhecido"))
+		texto.text = "Gacha: você tirou %s! (Total: %d)" % [nome_carta, cartas.size()]
