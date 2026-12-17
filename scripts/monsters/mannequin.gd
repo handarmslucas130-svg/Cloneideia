@@ -4,7 +4,9 @@ extends Node2D
 @onready var sprite: Sprite2D = $Sprite
 
 func _ready() -> void:
-	if monster_texture:
+	if monster_texture == null:
+		set_monster("res://assets/monsters/goblin.png")
+	else:
 		sprite.texture = monster_texture
 
 func set_monster(path: String) -> void:
