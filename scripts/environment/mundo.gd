@@ -18,7 +18,6 @@ var _player: Node2D
 var _loaded_chunks: Dictionary = {}
 var _castle_positions: Array = []
 var _timer: Timer
-var _camera_limits_set = false
 
 func _ready() -> void:
 	_player = get_node_or_null("Player")
@@ -57,16 +56,7 @@ func _atualizar_chunks() -> void:
 				var chunk := _gerar_chunk(coord)
 				_loaded_chunks[coord] = chunk
 				add_child(chunk)
-	# camera limits - set once when chunks init
-	if _player and not _camera_limits_set:
-		var cam = _player.get_node_or_null("Camera2D")
-		if cam:
-			center = _chunk_coord(_player.global_position)
-			cam.limit_left = (center.x - VIEW_RADIUS) * int(CHUNK_SIZE.x)
-			cam.limit_top = (center.y - VIEW_RADIUS) * int(CHUNK_SIZE.y)
-			cam.limit_right = (center.x + VIEW_RADIUS + 1) * int(CHUNK_SIZE.x)
-			cam.limit_bottom = (center.y + VIEW_RADIUS + 1) * int(CHUNK_SIZE.y)
-			_camera_limits_set = true
+	_atualizar_limites_camera(center)
 
 	# unload
 	var to_remove := []
@@ -88,6 +78,7 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 
 	# terreno com TileMapLayer
 	var tilemap := TileMapLayer.new()
+	tilemap.z_index = -1
 	var tileset := TileSet.new()
 	var source := TileSetAtlasSource.new()
 	var grass_tex: Texture2D = load("res://assets/tilesets/terreno/grama.png")
@@ -110,6 +101,7 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 		road.texture = road_tex
 		road.position = origin + Vector2(CHUNK_SIZE.x * 0.5, CHUNK_SIZE.y * 0.5)
 		road.scale = Vector2(CHUNK_SIZE.x / float(road_tex.get_width()), 0.35)
+		road.z_index = -1
 		container.add_child(road)
 	# water (solid)
 	var water_tex: Texture2D = load("res://assets/generated/water.png")
@@ -166,6 +158,15 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 			castelo.add_to_group("interactable")
 			container.add_child(castelo)
 	return container
+
+func _atualizar_limites_camera(center: Vector2i) -> void:
+	var cam := _player.get_node_or_null("Camera2D") as Camera2D
+	if cam == null:
+		return
+	cam.limit_left = (center.x - VIEW_RADIUS) * int(CHUNK_SIZE.x)
+	cam.limit_top = (center.y - VIEW_RADIUS) * int(CHUNK_SIZE.y)
+	cam.limit_right = (center.x + VIEW_RADIUS + 1) * int(CHUNK_SIZE.x)
+	cam.limit_bottom = (center.y + VIEW_RADIUS + 1) * int(CHUNK_SIZE.y)
 
 func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> Node2D:
 	var tex: Texture2D = load(tex_path)

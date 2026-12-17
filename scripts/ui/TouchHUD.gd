@@ -14,7 +14,6 @@ extends Control
 @export var pause_button_path: NodePath
 
 @export var inventory_panel_path: NodePath
-@export var map_panel_path: NodePath
 @export var pause_panel_path: NodePath
 
 @export var extra_button_paths: Array[NodePath] = []
@@ -22,6 +21,7 @@ extends Control
 
 var player: Node
 var button_tweens: Dictionary = {}
+var _map_view_active := false
 
 
 const BASE_SIZE := Vector2(1600.0, 900.0)
@@ -49,7 +49,9 @@ func _ready() -> void:
 	_bind_hold(shield_button_path, &"start_defending", &"stop_defending")
 
 	_bind_panel(inventory_button_path, inventory_panel_path)
-	_bind_panel(map_button_path, map_panel_path)
+	var map_button := get_node_or_null(map_button_path) as BaseButton
+	if map_button:
+		map_button.pressed.connect(_toggle_map_view)
 	_bind_panel(pause_button_path, pause_panel_path)
 
 	var joystick := get_node_or_null(joystick_path)
@@ -114,6 +116,16 @@ func _toggle_panel(path: NodePath) -> void:
 		return
 
 	panel.visible = not panel.visible
+
+
+func _toggle_map_view() -> void:
+	if player == null:
+		return
+	var camera := player.get_node_or_null("Camera2D") as Camera2D
+	if camera == null:
+		return
+	_map_view_active = not _map_view_active
+	camera.zoom = Vector2.ONE * (0.35 if _map_view_active else 1.0)
 
 
 func _on_joystick_moved(direction: Vector2) -> void:

@@ -98,9 +98,9 @@ script = ExtResource("20_player")
 shape = SubResource("CircleShape2D_wall")
 
 [node name="Camera2D" type="Camera2D" parent="Mundo/Player"]
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0
-limit_smoothed = true
+enabled = true
+position_smoothing_enabled = false
+limit_smoothed = false
 zoom = Vector2(1, 1)
 
 [node name="HUD" type="Control" parent="."]
@@ -117,7 +117,6 @@ shield_button_path = NodePath("ShieldButton")
 potion_button_path = NodePath("PotionButton")
 pause_button_path = NodePath("PauseButton")
 inventory_panel_path = NodePath("CharacterPanel")
-map_panel_path = NodePath("ShopPanel")
 pause_panel_path = NodePath("SettingsPanel")
 layout_mode = 1
 anchors_preset = 15
