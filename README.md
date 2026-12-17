@@ -445,3 +445,47 @@ Teste: `node tests/unit/nft-battle-test.mjs` gera 200 NFTs (um de cada classe ×
 Confirmado: tiers bloqueados passam para o comum; loot mínimo é o token comum; nível infinito; velocidade = `10 × nível`; custo em madeira do bot defensor = 0; no 900º castelo a chance base fica igual para todos e o bônus de chance do NFT só vale para o ultramítico; loja em custódia, com envio decidido pelo jogador; KYC e PLD só na wallet, e o jogo só vincula a wallet; recompensa diária de 1 token comum por jogador; duas sessões de 12h (10h e 22h) e o dono fica com o castelo até o fim da sessão; combinação de 10 tokens + 10 moedas por tentativa, com chance de 0,001% no comum e um zero a mais por tier; NFTs em gacha com +1% a +20% de velocidade e +5% a +15% de chance de token acima do liberado, e todos vendáveis; troca por NFT: 5 lendários = 1, 1 ultralendário = 2, 1 mítico = 20, 1 ultramítico = 200; tetos diários: bônus gera no máximo 1 ultramítico por dia, e a troca aceita no máximo 3 ultralendários, 2 míticos e 2 ultramíticos por dia (até 446 NFTs por dia); cada NFT tem atk (físico e mágico), def (física e mágica), INT, mag e sor (100–1000), com HP 1.000–100.000 pela defesa, MP 1.000–10.000 pela magia, atk mágico aumentado por INT, def mágica aumentada por mag e chance de crítico de 0,1%–100% pelo sor (crítico = 1,5 × o dano); cada NFT tem uma das 50 classes e uma raridade de personagem (raro = inicial, 25%; épico = avançada, 50%; lendário = especializada, 75%; mítico = suprema, 100% dos atributos base da classe), com sorteio individual de 90%–100% do teto para garantir cartas únicas; batalha 1 contra 1 por turnos, com ataque mágico custando 100 de MP.
 
 Ainda em aberto: nenhuma pendência.
+
+---
+
+## Como rodar e compilar
+
+### Requisitos
+
+- Godot 4.4.1
+- Node.js (para os simuladores em `tests/unit/`)
+
+### Rodar no editor
+
+1. Abra o projeto no Godot (`project.godot`).
+2. Execute a cena principal (`scenes/main/boot.tscn`).
+
+### Checagem headless
+
+```bash
+bash tools/quality/checar.sh
+```
+
+### Simuladores
+
+```bash
+node tests/unit/loot-test.mjs
+node tests/unit/nft-battle-test.mjs
+```
+
+### Builds
+
+- Linux: `builds/linux/Ideia.x86_64`
+- Android: `builds/android/Ideia.apk`
+
+Gerar build Linux:
+
+```bash
+godot --headless --path . --export-release "Linux" builds/linux/Ideia.x86_64
+```
+
+Gerar build Android (requer Android SDK e JDK 17 configurados):
+
+```bash
+godot --headless --path . --export-debug "Android" builds/android/Ideia.apk
+```
