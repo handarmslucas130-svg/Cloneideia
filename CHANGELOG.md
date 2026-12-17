@@ -4,11 +4,17 @@
 
 - HUD atualizado com o script de layout fornecido: múltiplos botões de personagem, fechar, opções de personagem (TextureButtons) e troca do retrato do HUD ao selecionar.
 - Painel de personagem agora exibe 4 opções de personagem.
+- Barra de XP redesenhada para acompanhar o tamanho do HUD; seleção carrega os 50 retratos e ícones de habilidade da classe.
+- Castelos variados agora surgem em posições aleatórias e determinísticas por chunk.
+- Personagens e equipe de quatro membros persistem entre mapa e combate; os 50 retratos são ligados às 50 folhas de classe e às 400 habilidades.
+- Cada castelo mantém um bot com retrato, equipe e habilidades próprias; combate atualiza HP/MP/SP, usa as habilidades do jogador e permite voltar ao mapa.
+- HUD de combate reposicionado, com oito ícones de habilidade do personagem ativo, cooldowns e painéis de equipe do jogador e do NPC.
+- Efeitos de buff, esquiva e controle agora alteram o combate; a volta do castelo preserva a posição do jogador no mapa.
 
 ## [0.5.2] — 2026-12-17
 
 - Tela do jogo (HUD) em `scenes/UI/tela_jogo.tscn` + `scripts/ui/hud_jogo.gd`, com botões LOJA/Configurações/Personagem, barra de XP animada e painéis.
-- Mapa com grama (`assets/tilesets/terreno/grama.png`) e 28 árvores em `scripts/environment/mundo.gd`.
+- Mapa procedural em chunks carregados ao redor do jogador, com terreno contínuo, árvores em escala reduzida e profundidade ordenada por posição.
 - Árvores cortáveis: `scripts/environment/arvore.gd` + `scenes/environment/arvore.tscn`: animação de queda, toco com raiz, regeneração após 15 s.
 - Tela inicial agora leva à tela do jogo.
 

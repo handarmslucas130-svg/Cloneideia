@@ -21,26 +21,27 @@ func _ao_mudar(_v: float) -> void:
 func _draw() -> void:
 	if textura_fundo == null:
 		return
-	var tam := size
-	if tam.x <= 0.0 or tam.y <= 0.0:
+	if size.x <= 0.0 or size.y <= 0.0:
 		return
-	var tex := textura_fundo.get_size()
-	var esc := tam / tex
-	draw_set_transform(Vector2.ZERO, 0.0, esc)
-	draw_texture(textura_fundo, Vector2.ZERO)
+	var escala := size / textura_fundo.get_size()
+	draw_texture_rect(textura_fundo, Rect2(Vector2.ZERO, size), false)
 
 	if textura_preenchimento == null:
 		return
 	var total := max_value - min_value
-	var faixa := 0.0
-	if total > 0.0:
-		faixa = clampf((value - min_value) / total, 0.0, 1.0)
+	var faixa := clampf((value - min_value) / total, 0.0, 1.0) if total > 0.0 else 0.0
 	if faixa <= 0.0:
 		return
-	var larg := retangulo_trilho.size.x * faixa
-	var alt := retangulo_trilho.size.y
-	var tx := float(textura_preenchimento.get_width())
-	var ty := float(textura_preenchimento.get_height())
-	var src := Rect2(0.0, 0.0, tx * faixa, ty)
-	var dst := Rect2(retangulo_trilho.position.x, retangulo_trilho.position.y, larg, alt)
-	draw_texture_rect_region(textura_preenchimento, dst, src)
+	var trilho := Rect2(
+		retangulo_trilho.position * escala,
+		retangulo_trilho.size * escala
+	)
+	var preenchimento := Rect2(
+		trilho.position,
+		Vector2(trilho.size.x * faixa, trilho.size.y)
+	)
+	var origem := Rect2(
+		Vector2.ZERO,
+		Vector2(textura_preenchimento.get_width() * faixa, textura_preenchimento.get_height())
+	)
+	draw_texture_rect_region(textura_preenchimento, preenchimento, origem)

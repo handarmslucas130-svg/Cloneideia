@@ -1,11 +1,10 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/hud_jogo.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scripts/ui/configuracoes.gd" id="17_config"]
 [ext_resource type="Script" path="res://scripts/ui/TouchHUD.gd" id="18_touch"]
 [ext_resource type="Script" path="res://scripts/ui/VirtualJoystick.gd" id="19_joy"]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="20_player"]
-[ext_resource type="Script" path="res://scripts/ui/hud_botoes.gd" id="16_botoes"]
 [ext_resource type="Script" path="res://scripts/ui/barra_xp.gd" id="2_barra"]
 [ext_resource type="Script" path="res://scripts/environment/mundo.gd" id="3_mundo"]
 [ext_resource type="Texture2D" path="res://assets/UI/hud/carta_jogador.png" id="4_carta"]
@@ -17,9 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/tilesets/terreno/grama_com_folhas.png" id="10_grama"]
 [ext_resource type="FontFile" path="res://assets/fonts/Cinzel.ttf" id="11_fonte"]
 [ext_resource type="Texture2D" path="res://assets/characters/Aldren Valecor - Guerreiro.jpg" id="12_p1"]
-[ext_resource type="Texture2D" path="res://assets/characters/Seraphina Solmar - Paladino.jpg" id="13_p2"]
-[ext_resource type="Texture2D" path="res://assets/characters/Kaela Trovão - Eletromante.jpg" id="14_p3"]
-[ext_resource type="Texture2D" path="res://assets/characters/Veyron Noctis - Necromante.jpg" id="15_p4"]
+[ext_resource type="Script" path="res://scripts/ui/icone_habilidades.gd" id="21_icones"]
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel"]
 bg_color = Color(0.09, 0.08, 0.07, 0.96)
 border_width_left = 2
@@ -50,15 +47,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_hud")
 shop_button_path = NodePath("HUD/ShopButton")
+collection_button_path = NodePath("HUD/CollectionButton")
 settings_button_path = NodePath("HUD/SettingsButton")
 character_button_paths = [NodePath("HUD/CharacterButton")]
 shop_panel_path = NodePath("HUD/ShopPanel")
+collection_panel_path = NodePath("HUD/CollectionPanel")
 settings_panel_path = NodePath("HUD/SettingsPanel")
 character_panel_path = NodePath("HUD/CharacterPanel")
-close_button_paths = [NodePath("HUD/ShopPanel/Fechar"), NodePath("HUD/SettingsPanel/Fechar"), NodePath("HUD/CharacterPanel/Fechar")]
+close_button_paths = [NodePath("HUD/ShopPanel/Fechar"), NodePath("HUD/CollectionPanel/Fechar"), NodePath("HUD/SettingsPanel/Fechar"), NodePath("HUD/CharacterPanel/Fechar")]
 character_option_paths = []
 character_profiles_container_path = NodePath("HUD/CharacterPanel/PerfisScroll/Perfis")
-character_icon_paths = [NodePath("HUD/AvatarBase")]
+character_name_path = NodePath("HUD/CharacterButton/Nome")
+collection_container_path = NodePath("HUD/CollectionPanel/CartasScroll/Cartas")
+gacha_result_container_path = NodePath("HUD/ShopPanel/ResultadoScroll/Resultado")
+shop_message_path = NodePath("HUD/ShopPanel/Mensagem")
+character_icon_paths = [NodePath("HUD/AvatarBase/Portrait")]
 xp_bar_path = NodePath("HUD/BarraXP")
 level_label_path = NodePath("HUD/CharacterButton/Nivel")
 xp_per_level = 100
@@ -159,15 +162,16 @@ layout_mode = 1
 anchors_preset = 0
 offset_left = 174.0
 offset_top = 55.0
-offset_right = 349.0
+offset_right = 382.0
 offset_bottom = 77.0
 theme_override_fonts/font = ExtResource("11_fonte")
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 21
 theme_override_colors/font_color = Color(0.95, 0.93, 0.88, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
-text = "Aldric Valen"
+text = "Aldren Valecor"
 vertical_alignment = 1
+mouse_filter = 2
 
 [node name="Nivel" type="Label" parent="HUD/CharacterButton"]
 layout_mode = 1
@@ -184,6 +188,7 @@ theme_override_constants/outline_size = 3
 text = "NÍVEL 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+mouse_filter = 2
 
 [node name="ShopButton" type="TextureButton" parent="HUD"]
 layout_mode = 1
@@ -198,6 +203,25 @@ grow_horizontal = 0
 texture_normal = ExtResource("5_loja")
 ignore_texture_size = true
 stretch_mode = 0
+mouse_default_cursor_shape = 2
+
+[node name="CollectionButton" type="Button" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -528.0
+offset_top = 24.0
+offset_right = -398.0
+offset_bottom = 115.0
+grow_horizontal = 0
+theme_override_fonts/font = ExtResource("11_fonte")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.98, 0.86, 0.58, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_painel")
+theme_override_styles/hover = SubResource("StyleBoxFlat_painel")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_painel")
+text = "CARTAS"
 mouse_default_cursor_shape = 2
 
 [node name="SettingsButton" type="TextureButton" parent="HUD"]
@@ -233,6 +257,18 @@ stretch_mode = 0
 texture_filter = 1
 mouse_filter = 2
 
+[node name="Portrait" type="TextureRect" parent="HUD/AvatarBase"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 33.0
+offset_right = 148.0
+offset_bottom = 154.0
+texture = ExtResource("12_p1")
+expand_mode = 1
+stretch_mode = 6
+texture_filter = 1
+mouse_filter = 0
+
 [node name="BarraXP" type="Range" parent="HUD"]
 layout_mode = 1
 anchors_preset = 3
@@ -253,6 +289,22 @@ textura_fundo = ExtResource("8_barra_fundo")
 textura_preenchimento = ExtResource("9_barra_verde")
 retangulo_trilho = Rect2(144, 28, 1270, 36)
 
+[node name="AbilityIcons" type="HBoxContainer" parent="HUD"]
+script = ExtResource("21_icones")
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -242.0
+offset_right = 80.0
+offset_bottom = -162.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 8
+mouse_filter = 2
+
 [node name="ShopPanel" type="Panel" parent="HUD"]
 visible = false
 layout_mode = 1
@@ -261,10 +313,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -190.0
-offset_right = 280.0
-offset_bottom = 190.0
+offset_left = -340.0
+offset_top = -310.0
+offset_right = 340.0
+offset_bottom = 310.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_painel")
@@ -286,22 +338,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Texto" type="Label" parent="HUD/ShopPanel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 70.0
-offset_right = -16.0
-offset_bottom = -70.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 20
-theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
-text = "A loja estará disponível em breve."
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
+visible = false
 
 [node name="MoedasLabel" type="Label" parent="HUD/ShopPanel"]
 layout_mode = 1
@@ -310,28 +347,144 @@ anchor_right = 1.0
 offset_left = 16.0
 offset_top = 64.0
 offset_right = -16.0
-offset_bottom = 96.0
+offset_bottom = 90.0
 grow_horizontal = 2
 text = "Moedas: 0"
 horizontal_alignment = 1
 
+[node name="Mensagem" type="Label" parent="HUD/ShopPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 92.0
+offset_right = -18.0
+offset_bottom = 124.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+text = "Cada carta custa 10 moedas."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="GachaButton" type="Button" parent="HUD/ShopPanel"]
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 124.0
+offset_right = 120.0
+offset_bottom = 174.0
+grow_horizontal = 2
+text = "GACHA — 10 MOEDAS"
+
+[node name="ResultadoScroll" type="ScrollContainer" parent="HUD/ShopPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 184.0
+offset_right = -18.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Resultado" type="VBoxContainer" parent="HUD/ShopPanel/ResultadoScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Fechar" type="Button" parent="HUD/ShopPanel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -56.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "FECHAR"
+theme_override_font_sizes/font_size = 18
+
+[node name="CollectionPanel" type="Panel" parent="HUD"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = -20.0
-offset_right = 120.0
-offset_bottom = 30.0
+offset_left = -470.0
+offset_top = -340.0
+offset_right = 470.0
+offset_bottom = 340.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "GACHA"
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel")
 
+[node name="Titulo" type="Label" parent="HUD/CollectionPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 58.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("11_fonte")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.98, 0.86, 0.58, 1)
+text = "COLEÇÃO DE CARTAS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Fechar" type="Button" parent="HUD/ShopPanel"]
+[node name="Vazio" type="Label" parent="HUD/CollectionPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -24.0
+offset_right = 250.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+text = "Sua coleção está vazia. Abra o gacha na loja!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CartasScroll" type="ScrollContainer" parent="HUD/CollectionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 68.0
+offset_right = -18.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Cartas" type="GridContainer" parent="HUD/CollectionPanel/CartasScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Fechar" type="Button" parent="HUD/CollectionPanel"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -422,10 +575,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -190.0
-offset_right = 280.0
-offset_bottom = 190.0
+offset_left = -450.0
+offset_top = -330.0
+offset_right = 450.0
+offset_bottom = 330.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_painel")
@@ -465,15 +618,32 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PerfisScroll" type="ScrollContainer" parent="HUD/CharacterPanel"]
+[node name="TeamSummary" type="Label" parent="HUD/CharacterPanel"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 16.0
-offset_top = 150.0
-offset_right = -16.0
-offset_bottom = 300.0
+offset_left = 20.0
+offset_top = 64.0
+offset_right = -20.0
+offset_bottom = 98.0
 grow_horizontal = 2
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.98, 0.86, 0.58, 1)
+text = "Equipe 0/4"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PerfisScroll" type="ScrollContainer" parent="HUD/CharacterPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 104.0
+offset_right = -20.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 2
 horizontal_scroll_mode = 0
 
 [node name="Perfis" type="GridContainer" parent="HUD/CharacterPanel/PerfisScroll"]
@@ -481,7 +651,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
-columns = 5
+columns = 7
 
 [node name="Fechar" type="Button" parent="HUD/CharacterPanel"]
 layout_mode = 1
@@ -498,18 +668,6 @@ grow_horizontal = 0
 grow_vertical = 0
 text = "FECHAR"
 theme_override_font_sizes/font_size = 18
-
-[node name="HudBotoes" type="Control" parent="HUD"]
-script = ExtResource("16_botoes")
-button_paths = [NodePath("../SettingsButton"), NodePath("../ShopButton")]
-panel_paths = [NodePath("../SettingsPanel"), NodePath("../ShopPanel")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="JoystickBase" type="Control" parent="HUD"]
 script = ExtResource("19_joy")

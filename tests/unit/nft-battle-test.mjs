@@ -6,6 +6,7 @@
 // Termina em até 10 s.
 
 import { performance } from 'node:perf_hooks';
+import { readFileSync } from 'node:fs';
 
 const SEED = Number(process.argv[2] ?? 2026);
 const QTD = Number(process.argv[3] ?? 200);
@@ -23,75 +24,10 @@ const MAX_TURNOS = 50000;
 const LIMITE_MS = 10000;
 const VARIACAO_MIN = 0.9; // cada atributo sorteia de 90% a 100% do teto da raridade
 
-// Raridades dos personagens (especialidades). A chance é a do gacha.
-const RARIDADES = [
-  { nome: 'raro', especialidade: 'inicial', fracao: 0.25, chance: 50 },
-  { nome: 'épico', especialidade: 'avançada', fracao: 0.5, chance: 30 },
-  { nome: 'lendário', especialidade: 'especializada', fracao: 0.75, chance: 15 },
-  { nome: 'mítico', especialidade: 'suprema', fracao: 1, chance: 5 },
-];
-
 const ATRIBUTOS_NOMES = ['atkFisico', 'atkMagico', 'defFisica', 'defMagica', 'int', 'mag', 'sor'];
-
-// Atributos base de cada classe (valores em 100%, na especialidade suprema):
-// [atk físico, atk mágico, def física, def mágica, INT, mag, sor].
-const CLASSES = [
-  { nome: 'Guerreiro', grupo: 'físico', base: [950, 550, 900, 850, 550, 850, 750] },
-  { nome: 'Berserker', grupo: 'físico', base: [1000, 500, 850, 800, 500, 800, 850] },
-  { nome: 'Paladino', grupo: 'físico', base: [850, 650, 900, 850, 650, 850, 700] },
-  { nome: 'Cavaleiro', grupo: 'físico', base: [800, 650, 900, 900, 550, 850, 650] },
-  { nome: 'Gladiador', grupo: 'físico', base: [1000, 500, 850, 800, 500, 800, 800] },
-  { nome: 'Espadachim', grupo: 'físico', base: [950, 500, 850, 800, 550, 800, 900] },
-  { nome: 'Lanceiro', grupo: 'físico', base: [950, 500, 850, 800, 500, 800, 750] },
-  { nome: 'Bárbaro', grupo: 'físico', base: [1000, 500, 850, 700, 500, 700, 900] },
-  { nome: 'Monge', grupo: 'físico', base: [900, 700, 850, 850, 700, 850, 750] },
-  { nome: 'Guardião', grupo: 'físico', base: [700, 500, 1000, 950, 500, 950, 550] },
-
-  { nome: 'Assassino', grupo: 'agilidade', base: [1000, 500, 750, 800, 500, 800, 1000] },
-  { nome: 'Ladrão', grupo: 'agilidade', base: [900, 500, 850, 800, 550, 800, 900] },
-  { nome: 'Ninja', grupo: 'agilidade', base: [950, 650, 800, 850, 650, 850, 900] },
-  { nome: 'Arqueiro', grupo: 'agilidade', base: [950, 500, 850, 800, 500, 800, 950] },
-  { nome: 'Atirador', grupo: 'agilidade', base: [1000, 500, 800, 750, 500, 750, 1000] },
-  { nome: 'Caçador', grupo: 'agilidade', base: [900, 600, 850, 800, 550, 800, 850] },
-  { nome: 'Duelista', grupo: 'agilidade', base: [900, 500, 900, 800, 500, 800, 900] },
-  { nome: 'Acrobata', grupo: 'agilidade', base: [900, 500, 850, 850, 500, 850, 950] },
-
-  { nome: 'Mago', grupo: 'mágico', base: [550, 950, 650, 950, 950, 900, 800] },
-  { nome: 'Arquimago', grupo: 'mágico', base: [550, 1000, 650, 950, 1000, 950, 800] },
-  { nome: 'Piromante', grupo: 'mágico', base: [650, 1000, 700, 900, 950, 900, 750] },
-  { nome: 'Criomante', grupo: 'mágico', base: [550, 950, 700, 950, 900, 900, 750] },
-  { nome: 'Eletromante', grupo: 'mágico', base: [600, 1000, 650, 900, 950, 900, 850] },
-  { nome: 'Geomante', grupo: 'mágico', base: [650, 900, 850, 900, 850, 850, 650] },
-  { nome: 'Hidromante', grupo: 'mágico', base: [550, 950, 700, 900, 900, 950, 750] },
-  { nome: 'Necromante', grupo: 'mágico', base: [650, 950, 700, 900, 900, 900, 750] },
-  { nome: 'Ilusionista', grupo: 'mágico', base: [700, 950, 650, 900, 900, 850, 950] },
-  { nome: 'Cronomante', grupo: 'mágico', base: [600, 950, 650, 900, 950, 900, 850] },
-
-  { nome: 'Sacerdote', grupo: 'suporte', base: [600, 950, 700, 950, 900, 1000, 750] },
-  { nome: 'Clérigo', grupo: 'suporte', base: [700, 900, 850, 900, 750, 900, 700] },
-  { nome: 'Druida', grupo: 'suporte', base: [750, 850, 800, 900, 850, 900, 800] },
-  { nome: 'Bardo', grupo: 'suporte', base: [700, 900, 750, 850, 850, 900, 850] },
-  { nome: 'Oráculo', grupo: 'suporte', base: [600, 950, 700, 900, 950, 950, 900] },
-  { nome: 'Alquimista', grupo: 'suporte', base: [650, 900, 750, 900, 900, 950, 750] },
-  { nome: 'Xamã', grupo: 'suporte', base: [600, 950, 700, 900, 900, 950, 850] },
-
-  { nome: 'Invocador', grupo: 'invocação', base: [600, 1000, 700, 900, 950, 950, 750] },
-  { nome: 'Domador', grupo: 'invocação', base: [750, 900, 750, 850, 850, 900, 850] },
-  { nome: 'Espiritualista', grupo: 'invocação', base: [600, 950, 700, 900, 900, 950, 800] },
-  { nome: 'Demonologista', grupo: 'invocação', base: [700, 950, 750, 900, 950, 950, 800] },
-  { nome: 'Marionetista', grupo: 'invocação', base: [650, 900, 750, 850, 850, 900, 850] },
-  { nome: 'Engenheiro Arcano', grupo: 'invocação', base: [750, 900, 800, 850, 850, 850, 700] },
-  { nome: 'Conjurador', grupo: 'invocação', base: [650, 950, 750, 900, 950, 950, 800] },
-
-  { nome: 'Cavaleiro Arcano', grupo: 'híbrido', base: [900, 800, 850, 800, 850, 800, 750] },
-  { nome: 'Ceifador', grupo: 'híbrido', base: [950, 750, 800, 850, 750, 800, 850] },
-  { nome: 'Espadachim Mágico', grupo: 'híbrido', base: [950, 800, 800, 800, 800, 750, 850] },
-  { nome: 'Caçador de Dragões', grupo: 'híbrido', base: [1000, 600, 850, 800, 600, 800, 750] },
-  { nome: 'Vampiro', grupo: 'híbrido', base: [900, 800, 800, 850, 800, 850, 800] },
-  { nome: 'Manipulador de Sombras', grupo: 'híbrido', base: [900, 800, 800, 800, 750, 800, 900] },
-  { nome: 'Transcendente', grupo: 'híbrido', base: [850, 800, 850, 850, 800, 850, 800] },
-  { nome: 'Soberano', grupo: 'híbrido', base: [850, 850, 800, 800, 800, 800, 750] },
-];
+const GACHA_DATA = JSON.parse(readFileSync(new URL('../../data/nft_profiles.json', import.meta.url), 'utf8'));
+const RARIDADES = GACHA_DATA.rarities;
+const CLASSES = GACHA_DATA.classes;
 
 // Gerador pseudoaleatório com semente (mulberry32), para repetir o resultado.
 function criarRng(seed) {

@@ -19,16 +19,34 @@ var hp: float = 500.0
 var mp: float = 100.0
 var sp: float = 100.0
 var escudo: float = 0.0
+var buff_multiplier: float = 1.0
+var buff_turns_remaining: int = 0
+var stunned_turns: int = 0
+var evasion_ready := false
+var last_evasion := false
 
 func get_stat(chave: String) -> float:
 	match chave:
-		"ATK": return atk
-		"DEF": return def
-		"MAG": return mag
-		"INT": return intel
-		"SOR": return sor
-		"CRI": return cri
+		"ATK": return atk * buff_multiplier
+		"DEF": return def * buff_multiplier
+		"MAG": return mag * buff_multiplier
+		"INT": return intel * buff_multiplier
+		"SOR": return sor * buff_multiplier
+		"CRI": return cri * buff_multiplier
 	return 0.0
+
+func aplicar_buff(poder: float) -> void:
+	buff_multiplier = maxf(buff_multiplier, 1.0 + clampf(poder / 500.0, 0.05, 0.4))
+	buff_turns_remaining = 3
+	changed.emit()
+
+func avancar_buff() -> void:
+	if buff_turns_remaining <= 0:
+		return
+	buff_turns_remaining -= 1
+	if buff_turns_remaining == 0:
+		buff_multiplier = 1.0
+	changed.emit()
 
 func tem_custo(tipo: String, valor: float) -> bool:
 	return mp >= valor if tipo == "MP" else sp >= valor
@@ -47,6 +65,12 @@ func curar(valor: float) -> float:
 	return hp - antes
 
 func receber_dano(valor: float) -> float:
+	last_evasion = false
+	if evasion_ready:
+		evasion_ready = false
+		last_evasion = true
+		changed.emit()
+		return 0.0
 	var final := valor * 100.0 / (100.0 + def) # DEF reduz o dano
 	var absorvido := minf(escudo, final)
 	escudo -= absorvido

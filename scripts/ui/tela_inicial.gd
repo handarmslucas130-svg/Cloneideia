@@ -7,19 +7,30 @@ const IMAGE_PATH := "res://assets/title_screen.png"
 # Medido na imagem assets/title_screen.png (1672x941): x 0.33..0.66, y 0.76..0.92.
 const PLAY_RECT := Rect2(0.33, 0.76, 0.33, 0.16)
 
+var _image_size := Vector2.ZERO
+var _play_area: Button
+var _glow_material: ShaderMaterial
+
 
 func _ready() -> void:
 	var image := load(IMAGE_PATH) as Texture2D
 	if image == null:
 		push_error("Não foi possível carregar: " + IMAGE_PATH)
 		return
+	_image_size = image.get_size()
 
-	# Fundo preenche a tela mantendo a proporção 16:9 da imagem.
+	var fundo := ColorRect.new()
+	fundo.name = "Fundo"
+	fundo.color = Color("10131b")
+	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fundo)
+
 	var background := TextureRect.new()
-	background.name = "Fundo"
+	background.name = "ImagemInicial"
 	background.texture = image
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_SCALE
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -66,14 +77,16 @@ void fragment() {
 
 	var material := ShaderMaterial.new()
 	material.shader = shader
-	material.set_shader_parameter("rect_uv", Vector4(PLAY_RECT.position.x, PLAY_RECT.position.y, PLAY_RECT.size.x, PLAY_RECT.size.y))
+	_glow_material = material
 	glow.material = material
 	add_child(glow)
 
 	# Área invisível para capturar o clique sem desenhar outro botão por cima.
-	var play_area := Button.new()
+	_play_area = Button.new()
+	var play_area := _play_area
 	play_area.name = "BotaoJogar"
 	play_area.text = ""
+	play_area.tooltip_text = "Jogar"
 	play_area.flat = true
 	play_area.focus_mode = Control.FOCUS_ALL
 	play_area.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
@@ -81,17 +94,53 @@ void fragment() {
 	play_area.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 	play_area.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
-	# Ancorado em frações da tela: acompanha o tamanho da janela.
-	play_area.anchor_left = PLAY_RECT.position.x
-	play_area.anchor_top = PLAY_RECT.position.y
-	play_area.anchor_right = PLAY_RECT.end.x
-	play_area.anchor_bottom = PLAY_RECT.end.y
-	play_area.offset_left = 0.0
-	play_area.offset_top = 0.0
-	play_area.offset_right = 0.0
-	play_area.offset_bottom = 0.0
 	play_area.pressed.connect(_on_jogar_pressed)
 	add_child(play_area)
+
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	_update_layout()
+
+
+func _on_viewport_size_changed() -> void:
+	_update_layout()
+
+
+func _update_layout(viewport_size: Vector2 = Vector2.ZERO) -> void:
+	if _image_size.x <= 0.0 or _image_size.y <= 0.0 or _play_area == null:
+		return
+
+	if viewport_size == Vector2.ZERO:
+		viewport_size = get_viewport_rect().size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+
+	# Ajusta a arte sem deformar e calcula a posição real do botão sobre ela.
+	var scale_factor := minf(
+		viewport_size.x / _image_size.x,
+		viewport_size.y / _image_size.y
+	)
+	var image_size := _image_size * scale_factor
+	var image_position := (viewport_size - image_size) / 2.0
+	var play_position := image_position + PLAY_RECT.position * image_size
+	var play_size := PLAY_RECT.size * image_size
+	var left := play_position.x / viewport_size.x
+	var top := play_position.y / viewport_size.y
+	var right := (play_position.x + play_size.x) / viewport_size.x
+	var bottom := (play_position.y + play_size.y) / viewport_size.y
+
+	_play_area.anchor_left = left
+	_play_area.anchor_top = top
+	_play_area.anchor_right = right
+	_play_area.anchor_bottom = bottom
+	_play_area.offset_left = 0.0
+	_play_area.offset_top = 0.0
+	_play_area.offset_right = 0.0
+	_play_area.offset_bottom = 0.0
+	if _glow_material:
+		_glow_material.set_shader_parameter(
+			"rect_uv",
+			Vector4(left, top, right - left, bottom - top)
+		)
 
 
 func _on_jogar_pressed() -> void:

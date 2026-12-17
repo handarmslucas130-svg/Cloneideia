@@ -3,6 +3,7 @@
 Uso: python3 tools/render_frame.py [saida.png]
 """
 import sys
+import random
 from pathlib import Path
 
 from PIL import Image
@@ -10,6 +11,7 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/render_frame.png")
 LARG, ALT = 1280, 720
+ESCALA_ARVORE = 0.18
 
 
 def carregar(rel):
@@ -22,15 +24,41 @@ def colar(canvas, img, x, y, w=None, h=None):
     canvas.alpha_composite(img, (int(x), int(y)))
 
 
-def main():
-    canvas = Image.new("RGBA", (LARG, ALT), (10, 14, 18, 255))
+def suavizar_bordas(img, faixa=24):
+    img = img.copy()
+    pixels = img.load()
+    largura, altura = img.size
+    for y in range(altura):
+        for x in range(largura):
+            distancia = min(x, y, largura - 1 - x, altura - 1 - y)
+            fator = min(1.0, distancia / faixa)
+            r, g, b, alpha = pixels[x, y]
+            pixels[x, y] = (r, g, b, round(alpha * fator))
+    return img
 
-    # Grama em mosaico.
-    grama = carregar("assets/tilesets/terreno/grama.png")
-    gw, gh = grama.size
-    for yy in range(0, ALT, gh):
-        for xx in range(0, LARG, gw):
-            canvas.alpha_composite(grama, (xx, yy))
+
+def main():
+    canvas = Image.new("RGBA", (LARG, ALT), (82, 127, 53, 255))
+
+    # Manchas de vegetação sobre uma base contínua, como nos chunks do mundo.
+    rng = random.Random(42)
+    gramas = [
+        "assets/tilesets/terreno/grama.png",
+        "assets/tilesets/terreno/grama_com_folhas.png",
+        "assets/tilesets/terreno/grama_florida.png",
+    ]
+    for _ in range(12):
+        patch = carregar(rng.choice(gramas))
+        patch = patch.crop((12, 12, patch.width - 12, patch.height - 12))
+        patch = suavizar_bordas(patch)
+        escala = rng.uniform(0.75, 1.1)
+        patch = patch.resize(
+            (round(patch.width * escala), round(patch.height * escala)),
+            Image.LANCZOS,
+        )
+        x = rng.randint(-80, LARG)
+        y = rng.randint(-80, ALT)
+        canvas.alpha_composite(patch, (x, y))
 
     # Arvores (7x4), conforme scripts/environment/mundo.gd.
     texturas_arvores = [
@@ -55,10 +83,10 @@ def main():
             pos_y = my + r * passo_y
             tex = carregar(texturas_arvores[i % len(texturas_arvores)])
             tw, th = tex.size
-            # Sprite2D: centro = pos + offset(0,-60)
-            cx = pos_x
-            cy = pos_y - 60
-            colar(canvas, tex, cx - tw / 2, cy - th / 2)
+            scaled_w = max(1, round(tw * ESCALA_ARVORE))
+            scaled_h = max(1, round(th * ESCALA_ARVORE))
+            tex = tex.resize((scaled_w, scaled_h), Image.LANCZOS)
+            colar(canvas, tex, pos_x - scaled_w / 2, pos_y - scaled_h)
             i += 1
 
     # HUD (posicoes logicas 1280x720).
