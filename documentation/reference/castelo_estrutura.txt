@@ -1,0 +1,4 @@
+Castle (Area2D)          ← CastleSelect.gd
+├── Sprite2D             ← PNG do castelo
+├── CollisionShape2D
+└── HoldController (Node) ← CastleHoldDetails.gd
