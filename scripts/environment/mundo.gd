@@ -69,6 +69,14 @@ func _gerar_mapa() -> void:
 	for n in v2:
 		_gerados.append(n)
 
+	# rochas solidas
+	var rocha_tex := "res://assets/tilesets/terreno/muro_de_pedra.png"
+	for j in range(8):
+		var pos := Vector2(randf_range(60, vp.x - 60), randf_range(60, vp.y - 60))
+		var rocha := _criar_sprite(rocha_tex, pos, 0.5)
+		if rocha:
+			_gerados.append(rocha)
+
 	var castelos := _distribuir_castelos(vp)
 	for n in castelos:
 		_gerados.append(n)
@@ -100,12 +108,19 @@ func _criar_vila(centro: Vector2, escala: float) -> Array:
 		var tex: Texture2D = load(PECAS_VILA[idx])
 		if tex == null:
 			continue
+		var body := StaticBody2D.new()
+		body.position = centro + offsets[idx]
 		var sprite := Sprite2D.new()
 		sprite.texture = tex
-		sprite.position = centro + offsets[idx]
 		sprite.scale = Vector2.ONE * escala
-		add_child(sprite)
-		criados.append(sprite)
+		body.add_child(sprite)
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = tex.get_size() * escala * 0.6
+		shape.shape = rect
+		body.add_child(shape)
+		add_child(body)
+		criados.append(body)
 	return criados
 
 func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> Node2D:
@@ -166,6 +181,7 @@ func _distribuir_castelos(vp: Vector2) -> Array:
 			var castelo = CENA_CASTELO.instantiate()
 			castelo.position = pos
 			castelo.scale = Vector2.ONE * 0.08
+			castelo.add_to_group("interactable")
 			castelo.castle_name = "Castelo %d" % (i + 1)
 			castelo.castle_level = min(10 + i * 10, 1000)
 			castelo.castle_owner = "Boss NPC"
