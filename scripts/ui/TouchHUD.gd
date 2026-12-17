@@ -27,6 +27,7 @@ var button_tweens: Dictionary = {}
 const BASE_SIZE := Vector2(1600.0, 900.0)
 
 func _ready() -> void:
+	add_to_group("hud")
 	player = get_node_or_null(player_path)
 	var vp := get_viewport()
 	if vp:

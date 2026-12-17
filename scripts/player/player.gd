@@ -74,6 +74,10 @@ func interact() -> void:
 			return
 		if area.is_in_group("interactable"):
 			print("Interacted with ", area.name)
+			var hud = get_tree().get_first_node_in_group("hud")
+			if hud and hud.has_method("add_xp"):
+				hud.add_xp(50)
+				print("Reward: +50 XP")
 			return
 
 func start_mining() -> void:
