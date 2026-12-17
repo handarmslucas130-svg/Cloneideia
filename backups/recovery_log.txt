@@ -1,0 +1,1 @@
+2026-12-17 — Recuperação das 39 fotos nomeadas a partir do cache de importação do Godot (.godot/imported), depois de apagadas da pasta fotos/. Salvas em JPEG (qualidade 0,95) e movidas para assets/characters/.

@@ -2,7 +2,7 @@
 
 MMORPG de mapa aberto com tema de blockchain. Cada jogador tem uma hash (endereço da carteira), ganha um castelo perto do spawn e minera tokens de raridade. O objetivo é conquistar castelos.
 
-> Status: regras principais fechadas. Sem pendências. Simuladores: `loot-test.mjs` (loot e NFTs) e `nft-battle-test.mjs` (classes, raridades e batalha dos NFTs).
+> Status: regras principais fechadas. Sem pendências. Simuladores: `tests/unit/loot-test.mjs` (loot e NFTs) e `tests/unit/nft-battle-test.mjs` (classes, raridades e batalha dos NFTs).
 
 ## 1. Jogador e hash
 
@@ -417,7 +417,7 @@ Regras de batalha (duelo 1 contra 1, por turnos):
 - Cada ataque rola a chance de crítico do atacante. No crítico, o dano é multiplicado por 1,5.
 - A batalha termina quando o HP de um NFT chega a 0. Se passar de 50.000 turnos, vence quem tiver a maior fração de HP restante.
 
-Teste: `node nft-battle-test.mjs` gera 200 NFTs (um de cada classe × raridade = 50 × 4), roda todos contra todos (19.900 batalhas) e mostra o efeito de raridade, classe e atributos. A semente é opcional: `node nft-battle-test.mjs 2026`.
+Teste: `node tests/unit/nft-battle-test.mjs` gera 200 NFTs (um de cada classe × raridade = 50 × 4), roda todos contra todos (19.900 batalhas) e mostra o efeito de raridade, classe e atributos. A semente é opcional: `node tests/unit/nft-battle-test.mjs 2026`.
 
 ## 8. Loja virtual
 
