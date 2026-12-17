@@ -13,6 +13,8 @@ const TEXTURAS_ARVORES := [
 	"res://assets/environment/trees/arvores_3/salgueiro_chorao.png",
 ]
 
+const CENA_CASTELO := preload("res://scenes/castles/castelo_azul.tscn")
+
 const PECAS_VILA := [
 	"res://assets/environment/objects/vila/casa.png",
 	"res://assets/environment/objects/construcoes/celeiro.png",
@@ -45,6 +47,9 @@ func _ready() -> void:
 	# Vilas em areas livres, longe das arvores e da rua.
 	_criar_vila(Vector2(vp.x * 0.18, vp.y * 0.10), 0.40)
 	_criar_vila(Vector2(vp.x * 0.82, vp.y * 0.90), 0.40)
+
+	# 100 castelos distribuidos pelo mapa.
+	_distribuir_castelos(vp)
 
 
 func _criar_rua(vp: Vector2) -> void:
@@ -85,3 +90,29 @@ func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> void:
 	sprite.position = pos
 	sprite.scale = Vector2.ONE * escala
 	add_child(sprite)
+
+
+func _distribuir_castelos(vp: Vector2) -> void:
+	var cols := 10
+	var rows := 10
+	var margem_x := 80.0
+	var margem_y := 60.0
+	var passo_x := (vp.x - 2.0 * margem_x) / float(cols - 1)
+	var ys_top := [margem_y, margem_y + 80.0, margem_y + 160.0, margem_y + 240.0, margem_y + 320.0]
+	var ys_bottom := [vp.y - margem_y - 320.0, vp.y - margem_y - 240.0, vp.y - margem_y - 160.0, vp.y - margem_y - 80.0, vp.y - margem_y]
+	var ys := ys_top + ys_bottom
+
+	var i := 0
+	for r in range(rows):
+		for c in range(cols):
+			if i >= 100:
+				return
+			var pos := Vector2(margem_x + c * passo_x, ys[r])
+			var castelo = CENA_CASTELO.instantiate()
+			castelo.position = pos
+			castelo.scale = Vector2.ONE * 0.08
+			castelo.castle_name = "Castelo %d" % (i + 1)
+			castelo.castle_level = min(10 + i * 10, 1000)
+			castelo.castle_owner = "Boss NPC"
+			add_child(castelo)
+			i += 1
