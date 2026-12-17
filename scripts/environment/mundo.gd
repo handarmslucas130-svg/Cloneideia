@@ -99,6 +99,23 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 				tilemap.set_cell(Vector2i(x, y), 0, Vector2i(0, 0))
 	tilemap.position = origin
 	container.add_child(tilemap)
+
+	# road
+	var road_tex: Texture2D = load("res://assets/tilesets/terreno/estrada_de_terra.png")
+	if road_tex:
+		var road := Sprite2D.new()
+		road.texture = road_tex
+		road.position = origin + Vector2(CHUNK_SIZE.x * 0.5, CHUNK_SIZE.y * 0.5)
+		road.scale = Vector2(CHUNK_SIZE.x / float(road_tex.get_width()), 0.35)
+		container.add_child(road)
+	# water
+	var water_tex: Texture2D = load("res://assets/generated/water.png")
+	if water_tex:
+		var water := Sprite2D.new()
+		water.texture = water_tex
+		water.position = origin + Vector2(CHUNK_SIZE.x * 0.25, CHUNK_SIZE.y * 0.75)
+		water.scale = Vector2.ONE * 1.5
+		container.add_child(water)
 	# trees
 	for i in range(12):
 		var pos := origin + Vector2(rng.randf_range(40, CHUNK_SIZE.x - 40), rng.randf_range(40, CHUNK_SIZE.y - 40))
