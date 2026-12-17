@@ -79,7 +79,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("10_grama")
 expand_mode = 1
-stretch_mode = 1
+stretch_mode = 6
 texture_filter = 0
 mouse_filter = 2
 
