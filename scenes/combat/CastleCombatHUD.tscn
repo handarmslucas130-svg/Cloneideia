@@ -34,6 +34,10 @@ layout_mode = 0
 unique_name_in_owner = true
 layout_mode = 0
 
+[node name="CastleOwnerName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+
 [node name="CastleDefense" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
@@ -46,159 +50,201 @@ layout_mode = 0
 unique_name_in_owner = true
 layout_mode = 0
 
-[node name="DropSlot1" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot1" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot1"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot1"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot2" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot2" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot2"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot2"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot3" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot3" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot3"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot3"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot4" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot4" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot4"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot4"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot5" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot5" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot5"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot5"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot6" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot6" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot6"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot6"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot7" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot7" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot7"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot7"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot8" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot8" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot8"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot8"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot9" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot9" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot9"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot9"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot10" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot10" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot10"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot10"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot11" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot11" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot11"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot11"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot12" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot12" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot12"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot12"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot13" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot13" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot13"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot13"]
-layout_mode = 2
+layout_mode = 1
 
-[node name="DropSlot14" type="PanelContainer" parent="DropsGrid"]
+[node name="DropSlot14" type="Panel" parent="DropsGrid"]
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="DropsGrid/DropSlot14"]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Quantity" type="Label" parent="DropsGrid/DropSlot14"]
-layout_mode = 2
+layout_mode = 1
 
 [node name="OwnerHPBar" type="ProgressBar" parent="."]
 unique_name_in_owner = true
@@ -299,6 +345,10 @@ layout_mode = 0
 unique_name_in_owner = true
 layout_mode = 0
 
+[node name="OwnerTeam" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+
 [node name="AdversaryLevel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
@@ -336,48 +386,53 @@ layout_mode = 0
 unique_name_in_owner = true
 layout_mode = 0
 
-[node name="Skill1" type="Button" parent="."]
+[node name="AdversaryTeam" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 1"
 
-[node name="Skill2" type="Button" parent="."]
+[node name="Skill1" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 2"
 
-[node name="Skill3" type="Button" parent="."]
+[node name="Skill2" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 3"
 
-[node name="Skill4" type="Button" parent="."]
+[node name="Skill3" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 4"
 
-[node name="Skill5" type="Button" parent="."]
+[node name="Skill4" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 5"
 
-[node name="Skill6" type="Button" parent="."]
+[node name="Skill5" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 6"
 
-[node name="Skill7" type="Button" parent="."]
+[node name="Skill6" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 7"
 
-[node name="Skill8" type="Button" parent="."]
+[node name="Skill7" type="TextureButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-text = "Skill 8"
+
+[node name="Skill8" type="TextureButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="CombatLog" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
 
 [node name="ChallengeButton" type="Button" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 text = "DESAFIAR"
 script = ExtResource("2_60hfj")
+
+[node name="ReturnButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+text = "VOLTAR"

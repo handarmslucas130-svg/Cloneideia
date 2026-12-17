@@ -22,14 +22,24 @@ func _ready() -> void:
 
 
 func _montar_ui() -> void:
+	var texto_existente := get_node_or_null("Texto") as Control
+	if texto_existente:
+		texto_existente.hide()
+
+	var scroll := ScrollContainer.new()
+	scroll.name = "ConfigScroll"
+	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_left = 16
+	scroll.offset_top = 64
+	scroll.offset_right = -16
+	scroll.offset_bottom = -64
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	add_child(scroll)
+
 	var vbox := VBoxContainer.new()
 	vbox.name = "ConfigVBox"
-	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vbox.offset_left = 16
-	vbox.offset_top = 60
-	vbox.offset_right = -16
-	vbox.offset_bottom = -60
-	add_child(vbox)
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(vbox)
 
 	_master_slider = _criar_slider(vbox, "Volume geral", 0, 100, 80)
 	_master_slider.value_changed.connect(_on_master_volume_changed)
@@ -178,28 +188,10 @@ func _on_redeem() -> void:
 		if _redeem_status:
 			_redeem_status.text = "Código inválido."
 		return
-
-	var scene := get_tree().current_scene
-	if scene == null:
-		if _redeem_status:
-			_redeem_status.text = "Erro ao resgatar."
-		return
-
-	if scene.has_meta("redeemed_adminlk"):
+	if not GameSession.redeem_code(code, 10000):
 		if _redeem_status:
 			_redeem_status.text = "Código já usado."
 		return
 
-	var moedas := 0
-	if scene.has_meta("moedas"):
-		moedas = int(scene.get_meta("moedas"))
-	moedas += 10000
-	scene.set_meta("moedas", moedas)
-	scene.set_meta("redeemed_adminlk", true)
-
 	if _redeem_status:
 		_redeem_status.text = "Recompensa resgatada: +10000 moedas."
-
-	var label := scene.get_node_or_null("HUD/ShopPanel/MoedasLabel") as Label
-	if label:
-		label.text = "Moedas: %d" % moedas

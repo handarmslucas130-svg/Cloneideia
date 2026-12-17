@@ -45,10 +45,27 @@ func usar(hab: Dictionary, usuario: CharacterStats, alvo: CharacterStats) -> Dic
 			alvo.escudo += r.poder
 			resultado.escudo = r.poder
 			alvo.changed.emit()
-		"Buff / Passiva", "Mobilidade":
-			pass # aplique aqui o efeito específico da classe
-		_: # Dano, Controle, Invocação, Ultimate
+		"Buff / Passiva":
+			usuario.aplicar_buff(r.poder)
+			resultado.buff = r.poder
+			resultado.turnos_buff = usuario.buff_turns_remaining
+		"Mobilidade":
+			usuario.evasion_ready = true
+			usuario.changed.emit()
+			resultado.evasao = true
+		"Controle":
 			resultado.dano = alvo.receber_dano(r.poder)
+			resultado.esquivou = alvo.last_evasion
+			if not alvo.last_evasion:
+				alvo.stunned_turns = maxi(alvo.stunned_turns, 1)
+				alvo.changed.emit()
+		"Invocação":
+			resultado.dano = alvo.receber_dano(r.poder)
+			resultado.invocacao = true
+			resultado.esquivou = alvo.last_evasion
+		_: # Dano, Ultimate e outras habilidades ofensivas.
+			resultado.dano = alvo.receber_dano(r.poder)
+			resultado.esquivou = alvo.last_evasion
 			if float(hab.get("roubo_de_vida", 0.0)) > 0.0:
 				resultado.cura = usuario.curar(resultado.dano * float(hab.roubo_de_vida))
 	return resultado
