@@ -4,14 +4,19 @@ signal moved(direction: Vector2)
 signal released
 
 @export var knob_path: NodePath
+@export_var joystick_base_path: NodePath
 @export_range(0.0, 0.5) var dead_zone := 0.12
 
 var knob: Control
 var active := false
-
+var joystick_base: Control
 
 func _ready() -> void:
 	knob = get_node_or_null(knob_path) as Control
+	joystick_base = get_node_or_null(joystick_base_path) as Control
+	if joystick_base:
+		joystick_base.texture = load("res://assets/ui/joystick_base.png")
+		joystick_base.texture_filter = 0
 
 
 func _gui_input(event: InputEvent) -> void:
