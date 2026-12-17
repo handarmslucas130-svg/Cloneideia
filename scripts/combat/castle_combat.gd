@@ -15,6 +15,7 @@ var boss_hp := 1000.0
 var turnos_restantes := 5
 var boss_turn_timer: Timer
 var player_team: TeamManager
+var castle_index := 0
 
 func _ready() -> void:
 	add_child(boss_ai)
@@ -40,7 +41,7 @@ func _on_challenge_requested() -> void:
 	player_team = TeamManager.new()
 	for p in CommonRoster.gerar(4):
 		player_team.adicionar(p)
-	var time_adversario := CommonRoster.gerar(4)
+	var time_adversario := CommonRoster.gerar_para_castelo(castle_index, 4)
 	var analise := boss_ai.analisar_time(time_adversario)
 	var f := FileAccess.open("res://data/habilidades.json", FileAccess.READ)
 	var skills_disponiveis: Array = []

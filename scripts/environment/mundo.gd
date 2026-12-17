@@ -185,7 +185,7 @@ func _distribuir_castelos(vp: Vector2) -> Array:
 			castelo.castle_name = "Castelo %d" % (i + 1)
 			castelo.castle_level = min(10 + i * 10, 1000)
 			castelo.castle_owner = "Boss NPC"
-			castelo.popup_path = NodePath("")
+			castelo.popup_path = NodePath("HUD/CastlePopup")
 			add_child(castelo)
 			criados.append(castelo)
 			i += 1
