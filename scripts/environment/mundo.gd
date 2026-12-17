@@ -1,7 +1,5 @@
 extends Node2D
-## Gera o mapa: posiciona as árvores sobre a grama.
-
-const CENA_ARVORE := preload("res://scenes/environment/arvore.tscn")
+## Gera o mapa: grama, rua central, árvores e vilas.
 
 const TEXTURAS_ARVORES := [
 	"res://assets/environment/trees/arvores_1/arvore_amarela.png",
@@ -15,24 +13,74 @@ const TEXTURAS_ARVORES := [
 	"res://assets/environment/trees/arvores_3/salgueiro_chorao.png",
 ]
 
+const PECAS_VILA := [
+	"res://assets/environment/objects/vila/casa.png",
+	"res://assets/environment/objects/construcoes/celeiro.png",
+	"res://assets/environment/objects/vila/forja.png",
+	"res://assets/environment/objects/vila/torre_de_vigia.png",
+	"res://assets/environment/objects/construcoes/casa_da_vila.png",
+]
 
 func _ready() -> void:
 	var vp := get_viewport_rect().size
-	var cols := 7
-	var rows := 4
-	var margem_x := 110.0
-	var margem_y := 90.0
+
+	# Rua horizontal no centro do mapa.
+	_criar_rua(vp)
+
+	# Árvores em duas fileiras, afastadas da rua.
+	var cols := 4
+	var rows := 2
+	var margem_x := 120.0
 	var passo_x := (vp.x - 2.0 * margem_x) / float(cols - 1)
-	var passo_y := (vp.y - 2.0 * margem_y) / float(rows - 1)
+	var ys := [vp.y * 0.22, vp.y * 0.78]
 
 	var i := 0
 	for r in range(rows):
 		for c in range(cols):
-			var pos := Vector2(margem_x + c * passo_x, margem_y + r * passo_y)
-			var arvore := CENA_ARVORE.instantiate()
-			arvore.position = pos
+			var pos := Vector2(margem_x + c * passo_x, ys[r])
 			var tex_path: String = TEXTURAS_ARVORES[i % TEXTURAS_ARVORES.size()]
-			arvore.textura_arvore = load(tex_path)
-			arvore.textura_toco = load("res://assets/environment/trees/toco_raiz.png")
-			add_child(arvore)
+			_criar_sprite(tex_path, pos)
 			i += 1
+
+	# Vilas nos cantos.
+	_criar_vila(Vector2(vp.x * 0.18, vp.y * 0.18), 0.55)
+	_criar_vila(Vector2(vp.x * 0.82, vp.y * 0.82), 0.55)
+
+
+func _criar_rua(vp: Vector2) -> void:
+	var tex: Texture2D = load("res://assets/tilesets/terreno/estrada_de_terra.png")
+	if tex == null:
+		return
+	var rua := Sprite2D.new()
+	rua.texture = tex
+	rua.position = Vector2(vp.x * 0.5, vp.y * 0.5)
+	rua.scale = Vector2(vp.x / float(tex.get_width()), 0.45)
+	add_child(rua)
+
+
+func _criar_vila(centro: Vector2, escala: float) -> void:
+	var offsets := [
+		Vector2(-60, -40),
+		Vector2(40, -30),
+		Vector2(-20, 40),
+		Vector2(60, 50),
+	]
+	for idx in range(mini(PECAS_VILA.size(), offsets.size())):
+		var tex: Texture2D = load(PECAS_VILA[idx])
+		if tex == null:
+			continue
+		var sprite := Sprite2D.new()
+		sprite.texture = tex
+		sprite.position = centro + offsets[idx]
+		sprite.scale = Vector2.ONE * escala
+		add_child(sprite)
+
+
+func _criar_sprite(tex_path: String, pos: Vector2) -> void:
+	var tex: Texture2D = load(tex_path)
+	if tex == null:
+		return
+	var sprite := Sprite2D.new()
+	sprite.texture = tex
+	sprite.position = pos
+	add_child(sprite)

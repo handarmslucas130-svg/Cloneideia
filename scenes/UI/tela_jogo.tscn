@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/UI/hud/avatar_base.png" id="7_avatar"]
 [ext_resource type="Texture2D" path="res://assets/UI/hud/barra_xp_fundo.png" id="8_barra_fundo"]
 [ext_resource type="Texture2D" path="res://assets/UI/hud/barra_xp_verde.png" id="9_barra_verde"]
-[ext_resource type="Texture2D" path="res://assets/tilesets/terreno/grama.png" id="10_grama"]
+[ext_resource type="Texture2D" path="res://assets/tilesets/terreno/grama_com_folhas.png" id="10_grama"]
 [ext_resource type="FontFile" path="res://assets/fonts/Cinzel.ttf" id="11_fonte"]
 [ext_resource type="Texture2D" path="res://assets/characters/Aldren Valecor - Guerreiro.jpg" id="12_p1"]
 [ext_resource type="Texture2D" path="res://assets/characters/Seraphina Solmar - Paladino.jpg" id="13_p2"]
