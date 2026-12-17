@@ -39,12 +39,12 @@ func _ready() -> void:
 		for c in range(cols):
 			var pos := Vector2(margem_x + c * passo_x, ys[r])
 			var tex_path: String = TEXTURAS_ARVORES[i % TEXTURAS_ARVORES.size()]
-			_criar_sprite(tex_path, pos)
+			_criar_sprite(tex_path, pos, 0.3)
 			i += 1
 
 	# Vilas em areas livres, longe das arvores e da rua.
-	_criar_vila(Vector2(vp.x * 0.15, vp.y * 0.10), 0.40)
-	_criar_vila(Vector2(vp.x * 0.85, vp.y * 0.90), 0.40)
+	_criar_vila(Vector2(vp.x * 0.18, vp.y * 0.10), 0.40)
+	_criar_vila(Vector2(vp.x * 0.82, vp.y * 0.90), 0.40)
 
 
 func _criar_rua(vp: Vector2) -> void:
@@ -76,11 +76,12 @@ func _criar_vila(centro: Vector2, escala: float) -> void:
 		add_child(sprite)
 
 
-func _criar_sprite(tex_path: String, pos: Vector2) -> void:
+func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> void:
 	var tex: Texture2D = load(tex_path)
 	if tex == null:
 		return
 	var sprite := Sprite2D.new()
 	sprite.texture = tex
 	sprite.position = pos
+	sprite.scale = Vector2.ONE * escala
 	add_child(sprite)
