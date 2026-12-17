@@ -18,6 +18,7 @@ var _player: Node2D
 var _loaded_chunks: Dictionary = {}
 var _castle_positions: Array = []
 var _timer: Timer
+var _camera_limits_set = false
 
 func _ready() -> void:
 	_player = get_node_or_null("Player")
@@ -56,14 +57,16 @@ func _atualizar_chunks() -> void:
 				var chunk := _gerar_chunk(coord)
 				_loaded_chunks[coord] = chunk
 				add_child(chunk)
-	# camera limits by loaded area
-	if _player:
+	# camera limits - set once when chunks init
+	if _player and not _camera_limits_set:
 		var cam = _player.get_node_or_null("Camera2D")
 		if cam:
+			var center := _chunk_coord(_player.global_position)
 			cam.limit_left = (center.x - VIEW_RADIUS) * int(CHUNK_SIZE.x)
 			cam.limit_top = (center.y - VIEW_RADIUS) * int(CHUNK_SIZE.y)
 			cam.limit_right = (center.x + VIEW_RADIUS + 1) * int(CHUNK_SIZE.x)
 			cam.limit_bottom = (center.y + VIEW_RADIUS + 1) * int(CHUNK_SIZE.y)
+			_cam_limits_set = true
 
 	# unload
 	var to_remove := []
