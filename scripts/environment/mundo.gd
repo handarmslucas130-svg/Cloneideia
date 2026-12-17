@@ -73,6 +73,10 @@ func _gerar_mapa() -> void:
 	for n in castelos:
 		_gerados.append(n)
 
+	var bordas := _criar_bordas(vp)
+	for n in bordas:
+		_gerados.append(n)
+
 func _criar_rua(vp: Vector2) -> Node2D:
 	var tex: Texture2D = load("res://assets/tilesets/terreno/estrada_de_terra.png")
 	if tex == null:
@@ -104,16 +108,44 @@ func _criar_vila(centro: Vector2, escala: float) -> Array:
 		criados.append(sprite)
 	return criados
 
-func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> Sprite2D:
+func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> Node2D:
 	var tex: Texture2D = load(tex_path)
 	if tex == null:
 		return null
+	var body := StaticBody2D.new()
+	body.position = pos
 	var sprite := Sprite2D.new()
 	sprite.texture = tex
-	sprite.position = pos
 	sprite.scale = Vector2.ONE * escala
-	add_child(sprite)
-	return sprite
+	body.add_child(sprite)
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = tex.get_width() * escala * 0.25
+	shape.shape = circle
+	body.add_child(shape)
+	add_child(body)
+	return body
+
+func _criar_bordas(vp: Vector2) -> Array:
+	var criados := []
+	var espessura := 32.0
+	var paredes := [
+		{"pos": Vector2(vp.x * 0.5, -espessura * 0.5), "size": Vector2(vp.x, espessura)},
+		{"pos": Vector2(vp.x * 0.5, vp.y + espessura * 0.5), "size": Vector2(vp.x, espessura)},
+		{"pos": Vector2(-espessura * 0.5, vp.y * 0.5), "size": Vector2(espessura, vp.y)},
+		{"pos": Vector2(vp.x + espessura * 0.5, vp.y * 0.5), "size": Vector2(espessura, vp.y)},
+	]
+	for p in paredes:
+		var body := StaticBody2D.new()
+		body.position = p.pos
+		var shape := CollisionShape2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = p.size
+		shape.shape = rect
+		body.add_child(shape)
+		add_child(body)
+		criados.append(body)
+	return criados
 
 func _distribuir_castelos(vp: Vector2) -> Array:
 	var criados := []
