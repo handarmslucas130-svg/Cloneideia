@@ -43,8 +43,8 @@ func _ready() -> void:
 			i += 1
 
 	# Vilas em areas livres, longe das arvores e da rua.
-	_criar_vila(Vector2(vp.x * 0.22, vp.y * 0.12), 0.45)
-	_criar_vila(Vector2(vp.x * 0.78, vp.y * 0.88), 0.45)
+	_criar_vila(Vector2(vp.x * 0.15, vp.y * 0.10), 0.40)
+	_criar_vila(Vector2(vp.x * 0.85, vp.y * 0.90), 0.40)
 
 
 func _criar_rua(vp: Vector2) -> void:
