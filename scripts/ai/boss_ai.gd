@@ -30,13 +30,13 @@ func escolher_skill(skills: Array, contexto: Dictionary) -> Dictionary:
 	var alvo_hp := float(contexto.get("alvo_hp", 100.0))
 	var alvo_hp_max := float(contexto.get("alvo_hp_max", 100.0))
 	if alvo_hp < alvo_hp_max * 0.4:
-		var melhor := skills[0]
+		var melhor: Dictionary = skills[0]
 		for s in skills:
 			if float(s.get("poder_base", 0.0)) > float(melhor.get("poder_base", 0.0)):
 				melhor = s
 		return melhor
 	# Caso padrao: maior poder base.
-	var escolhida := skills[0]
+	var escolhida: Dictionary = skills[0]
 	for s in skills:
 		if float(s.get("poder_base", 0.0)) > float(escolhida.get("poder_base", 0.0)):
 			escolhida = s
