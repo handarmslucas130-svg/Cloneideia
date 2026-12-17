@@ -89,15 +89,12 @@ mouse_filter = 2
 [node name="Mundo" type="Node2D" parent="."]
 script = ExtResource("3_mundo")
 
-[node name="Wall" type="StaticBody2D" parent="Mundo"]
-position = Vector2(260, 200)
-
-[node name="WallShape" type="CollisionShape2D" parent="Mundo/Wall"]
-shape = SubResource("CircleShape2D_wall")
-
 [node name="Player" type="CharacterBody2D" parent="Mundo"]
-position = Vector2(200, 200)
+position = Vector2(800, 450)
 script = ExtResource("20_player")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="Mundo/Player"]
+shape = SubResource("CircleShape2D_wall")
 
 [node name="Camera2D" type="Camera2D" parent="Mundo/Player"]
 position_smoothing_enabled = true
