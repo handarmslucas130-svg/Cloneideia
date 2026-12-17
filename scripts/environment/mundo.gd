@@ -1,5 +1,5 @@
 extends Node2D
-## Gera o mapa: grama, rua central, árvores e vilas.
+## Gera o mapa: grama, rua central, arvores, vilas e castelos.
 
 const TEXTURAS_ARVORES := [
 	"res://assets/environment/trees/arvores_1/arvore_amarela.png",
@@ -23,13 +23,29 @@ const PECAS_VILA := [
 	"res://assets/environment/objects/construcoes/casa_da_vila.png",
 ]
 
+var _gerados: Array = []
+
 func _ready() -> void:
+	var vp := get_viewport()
+	if vp:
+		vp.size_changed.connect(_on_viewport_resized)
+	_gerar_mapa()
+
+func _on_viewport_resized() -> void:
+	_gerar_mapa()
+
+func _gerar_mapa() -> void:
+	for n in _gerados:
+		if is_instance_valid(n):
+			n.queue_free()
+	_gerados.clear()
+
 	var vp := get_viewport_rect().size
 
-	# Rua horizontal no centro do mapa.
-	_criar_rua(vp)
+	var rua := _criar_rua(vp)
+	if rua:
+		_gerados.append(rua)
 
-	# Árvores em duas fileiras, afastadas da rua.
 	var cols := 4
 	var rows := 2
 	var margem_x := 120.0
@@ -41,35 +57,41 @@ func _ready() -> void:
 		for c in range(cols):
 			var pos := Vector2(margem_x + c * passo_x, ys[r])
 			var tex_path: String = TEXTURAS_ARVORES[i % TEXTURAS_ARVORES.size()]
-			_criar_sprite(tex_path, pos, 0.3)
+			var sprite := _criar_sprite(tex_path, pos, 0.3)
+			if sprite:
+				_gerados.append(sprite)
 			i += 1
 
-	# Vilas em areas livres, longe das arvores e da rua.
-	_criar_vila(Vector2(vp.x * 0.18, vp.y * 0.10), 0.40)
-	_criar_vila(Vector2(vp.x * 0.82, vp.y * 0.90), 0.40)
+	var v1 := _criar_vila(Vector2(vp.x * 0.18, vp.y * 0.10), 0.40)
+	for n in v1:
+		_gerados.append(n)
+	var v2 := _criar_vila(Vector2(vp.x * 0.82, vp.y * 0.90), 0.40)
+	for n in v2:
+		_gerados.append(n)
 
-	# 100 castelos distribuidos pelo mapa.
-	_distribuir_castelos(vp)
+	var castelos := _distribuir_castelos(vp)
+	for n in castelos:
+		_gerados.append(n)
 
-
-func _criar_rua(vp: Vector2) -> void:
+func _criar_rua(vp: Vector2) -> Node2D:
 	var tex: Texture2D = load("res://assets/tilesets/terreno/estrada_de_terra.png")
 	if tex == null:
-		return
+		return null
 	var rua := Sprite2D.new()
 	rua.texture = tex
 	rua.position = Vector2(vp.x * 0.5, vp.y * 0.5)
 	rua.scale = Vector2(vp.x / float(tex.get_width()), 0.45)
 	add_child(rua)
+	return rua
 
-
-func _criar_vila(centro: Vector2, escala: float) -> void:
+func _criar_vila(centro: Vector2, escala: float) -> Array:
 	var offsets := [
 		Vector2(-60, -40),
 		Vector2(40, -30),
 		Vector2(-20, 40),
 		Vector2(60, 50),
 	]
+	var criados := []
 	for idx in range(mini(PECAS_VILA.size(), offsets.size())):
 		var tex: Texture2D = load(PECAS_VILA[idx])
 		if tex == null:
@@ -79,34 +101,35 @@ func _criar_vila(centro: Vector2, escala: float) -> void:
 		sprite.position = centro + offsets[idx]
 		sprite.scale = Vector2.ONE * escala
 		add_child(sprite)
+		criados.append(sprite)
+	return criados
 
-
-func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> void:
+func _criar_sprite(tex_path: String, pos: Vector2, escala: float = 1.0) -> Sprite2D:
 	var tex: Texture2D = load(tex_path)
 	if tex == null:
-		return
+		return null
 	var sprite := Sprite2D.new()
 	sprite.texture = tex
 	sprite.position = pos
 	sprite.scale = Vector2.ONE * escala
 	add_child(sprite)
+	return sprite
 
-
-func _distribuir_castelos(vp: Vector2) -> void:
+func _distribuir_castelos(vp: Vector2) -> Array:
+	var criados := []
 	var cols := 10
 	var rows := 10
 	var margem_x := 80.0
-	var margem_y := 60.0
 	var passo_x := (vp.x - 2.0 * margem_x) / float(cols - 1)
-	var ys_top := [margem_y, margem_y + 80.0, margem_y + 160.0, margem_y + 240.0, margem_y + 320.0]
-	var ys_bottom := [vp.y - margem_y - 320.0, vp.y - margem_y - 240.0, vp.y - margem_y - 160.0, vp.y - margem_y - 80.0, vp.y - margem_y]
+	var ys_top := [60.0, 140.0, 220.0, 300.0, 380.0]
+	var ys_bottom := [vp.y - 380.0, vp.y - 300.0, vp.y - 220.0, vp.y - 140.0, vp.y - 60.0]
 	var ys := ys_top + ys_bottom
 
 	var i := 0
 	for r in range(rows):
 		for c in range(cols):
 			if i >= 100:
-				return
+				return criados
 			var pos := Vector2(margem_x + c * passo_x, ys[r])
 			var castelo = CENA_CASTELO.instantiate()
 			castelo.position = pos
@@ -115,4 +138,6 @@ func _distribuir_castelos(vp: Vector2) -> void:
 			castelo.castle_level = min(10 + i * 10, 1000)
 			castelo.castle_owner = "Boss NPC"
 			add_child(castelo)
+			criados.append(castelo)
 			i += 1
+	return criados
