@@ -7,6 +7,8 @@ var _sfx_slider: HSlider
 var _fullscreen_check: CheckBox
 var _vsync_check: CheckBox
 var _status_label: Label
+var _redeem_edit: LineEdit
+var _redeem_status: Label
 
 var _master_bus := AudioServer.get_bus_index("Master")
 
@@ -47,6 +49,24 @@ func _montar_ui() -> void:
 	_vsync_check.text = "VSync"
 	_vsync_check.toggled.connect(_on_vsync_toggled)
 	vbox.add_child(_vsync_check)
+
+	var redeem_title := Label.new()
+	redeem_title.text = "Resgatar código"
+	vbox.add_child(redeem_title)
+
+	_redeem_edit = LineEdit.new()
+	_redeem_edit.placeholder_text = "Código"
+	vbox.add_child(_redeem_edit)
+
+	var redeem_button := Button.new()
+	redeem_button.text = "Resgatar"
+	redeem_button.pressed.connect(_on_redeem)
+	vbox.add_child(redeem_button)
+
+	_redeem_status = Label.new()
+	_redeem_status.text = ""
+	_redeem_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(_redeem_status)
 
 	var botoes := HBoxContainer.new()
 	vbox.add_child(botoes)
@@ -150,3 +170,36 @@ func _on_reset() -> void:
 
 func _on_close() -> void:
 	hide()
+
+
+func _on_redeem() -> void:
+	var code := _redeem_edit.text.strip_edges().to_lower()
+	if code != "adminlk":
+		if _redeem_status:
+			_redeem_status.text = "Código inválido."
+		return
+
+	var scene := get_tree().current_scene
+	if scene == null:
+		if _redeem_status:
+			_redeem_status.text = "Erro ao resgatar."
+		return
+
+	if scene.has_meta("redeemed_adminlk"):
+		if _redeem_status:
+			_redeem_status.text = "Código já usado."
+		return
+
+	var moedas := 0
+	if scene.has_meta("moedas"):
+		moedas = int(scene.get_meta("moedas"))
+	moedas += 10000
+	scene.set_meta("moedas", moedas)
+	scene.set_meta("redeemed_adminlk", true)
+
+	if _redeem_status:
+		_redeem_status.text = "Recompensa resgatada: +10000 moedas."
+
+	var label := scene.get_node_or_null("HUD/ShopPanel/MoedasLabel") as Label
+	if label:
+		label.text = "Moedas: %d" % moedas

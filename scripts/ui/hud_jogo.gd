@@ -63,6 +63,11 @@ func _ready() -> void:
 
 	_carregar_perfis()
 	_update_xp()
+	_update_moedas()
+
+	var gacha_button := get_node_or_null("HUD/ShopPanel/GachaButton") as BaseButton
+	if gacha_button:
+		gacha_button.pressed.connect(_on_gacha_pressed)
 
 
 func _connect_button(path: NodePath, action: Callable) -> void:
@@ -237,3 +242,28 @@ func _update_xp() -> void:
 func _on_character_icon_input(event: InputEvent, _icon: Control) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_open_character_panel()
+
+
+func _update_moedas() -> void:
+	var moedas := int(get_meta("moedas", 0)) if has_meta("moedas") else 0
+	var label := get_node_or_null("HUD/ShopPanel/MoedasLabel") as Label
+	if label:
+		label.text = "Moedas: %d" % moedas
+
+
+func _on_gacha_pressed() -> void:
+	var texto := get_node_or_null("HUD/ShopPanel/Texto") as Label
+	var f := FileAccess.open("res://data/habilidades.json", FileAccess.READ)
+	if f == null:
+		if texto:
+			texto.text = "Gacha indisponível."
+		return
+	var parsed = JSON.parse_string(f.get_as_text())
+	if not (parsed is Array) or parsed.is_empty():
+		if texto:
+			texto.text = "Gacha indisponível."
+		return
+	var idx: int = randi() % parsed.size()
+	var classe: Dictionary = parsed[idx]
+	if texto:
+		texto.text = "Gacha: você tirou %s!" % str(classe.get("classe", "desconhecido"))
