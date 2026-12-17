@@ -46,26 +46,26 @@ func _gerar_mapa() -> void:
 	if rua:
 		_gerados.append(rua)
 
-	var cols := 4
-	var rows := 2
+	var cols := 8
+	var rows := 1
 	var margem_x := 120.0
 	var passo_x := (vp.x - 2.0 * margem_x) / float(cols - 1)
-	var ys := [vp.y * 0.22, vp.y * 0.78]
+	var ys := [vp.y * 0.20, vp.y * 0.80]
 
 	var i := 0
 	for r in range(rows):
 		for c in range(cols):
 			var pos := Vector2(margem_x + c * passo_x, ys[r])
 			var tex_path: String = TEXTURAS_ARVORES[i % TEXTURAS_ARVORES.size()]
-			var sprite := _criar_sprite(tex_path, pos, 0.3)
+			var sprite := _criar_sprite(tex_path, pos, 0.05)
 			if sprite:
 				_gerados.append(sprite)
 			i += 1
 
-	var v1 := _criar_vila(Vector2(vp.x * 0.18, vp.y * 0.10), 0.40)
+	var v1 := _criar_vila(Vector2(vp.x * 0.03, vp.y * 0.03), 0.25)
 	for n in v1:
 		_gerados.append(n)
-	var v2 := _criar_vila(Vector2(vp.x * 0.82, vp.y * 0.90), 0.40)
+	var v2 := _criar_vila(Vector2(vp.x * 0.99, vp.y * 0.99), 0.15)
 	for n in v2:
 		_gerados.append(n)
 
