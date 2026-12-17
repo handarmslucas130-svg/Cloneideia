@@ -24,8 +24,14 @@ var player: Node
 var button_tweens: Dictionary = {}
 
 
+const BASE_SIZE := Vector2(1600.0, 900.0)
+
 func _ready() -> void:
 	player = get_node_or_null(player_path)
+	var vp := get_viewport()
+	if vp:
+		vp.size_changed.connect(_update_scale)
+	_update_scale()
 
 	_bind_pressed(attack_button_path, &"attack")
 	_bind_pressed(jump_button_path, &"jump")
@@ -143,3 +149,14 @@ func _animate_button(
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(button, "scale", target_scale, duration)
+
+
+func _update_scale() -> void:
+	var vp := get_viewport_rect().size
+	if vp.x <= 0 or vp.y <= 0:
+		return
+	var sx := vp.x / BASE_SIZE.x
+	var sy := vp.y / BASE_SIZE.y
+	var s := minf(sx, sy)
+	scale = Vector2(s, s)
+	pivot_offset = Vector2.ZERO
