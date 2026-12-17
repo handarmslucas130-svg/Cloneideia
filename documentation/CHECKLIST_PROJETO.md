@@ -472,3 +472,12 @@ Marque `[x]` so quando a entrega existir e a checagem passar.
 - [ ] Probabilidades e textos legais publicados no jogo.
 - [ ] Testes unitarios, de integracao e de regressao passam no CI.
 
+
+## C. Build 1 (17/12/2026)
+
+- [x] Export templates 4.4.1 instalados.
+- [x] Preset Linux criado (`export_presets.cfg`).
+- [x] Build gerado: `builds/linux/Ideia.x86_64` (269 MB, ELF 64-bit).
+- [x] Executável responde `--version` (4.4.1.stable).
+- [ ] Testar abertura da build em ambiente com display.
+- [ ] Gerar build Web/Windows se necessário.
