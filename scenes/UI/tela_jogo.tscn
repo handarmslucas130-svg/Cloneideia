@@ -87,6 +87,7 @@ mouse_filter = 2
 script = ExtResource("3_mundo")
 
 [node name="Player" type="Node2D" parent="Mundo"]
+position = Vector2(200, 200)
 script = ExtResource("20_player")
 
 [node name="HUD" type="Control" parent="."]

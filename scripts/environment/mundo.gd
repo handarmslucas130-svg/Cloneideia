@@ -62,10 +62,10 @@ func _gerar_mapa() -> void:
 				_gerados.append(sprite)
 			i += 1
 
-	var v1 := _criar_vila(Vector2(vp.x * 0.03, vp.y * 0.03), 0.25)
+	var v1 := _criar_vila(Vector2(vp.x * 0.05, vp.y * 0.05), 0.15)
 	for n in v1:
 		_gerados.append(n)
-	var v2 := _criar_vila(Vector2(vp.x * 0.99, vp.y * 0.99), 0.15)
+	var v2 := _criar_vila(Vector2(vp.x * 0.998, vp.y * 0.998), 0.08)
 	for n in v2:
 		_gerados.append(n)
 
