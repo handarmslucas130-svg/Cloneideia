@@ -42,9 +42,9 @@ func _ready() -> void:
 			_criar_sprite(tex_path, pos)
 			i += 1
 
-	# Vilas nos cantos.
-	_criar_vila(Vector2(vp.x * 0.18, vp.y * 0.18), 0.55)
-	_criar_vila(Vector2(vp.x * 0.82, vp.y * 0.82), 0.55)
+	# Vilas em areas livres, longe das arvores e da rua.
+	_criar_vila(Vector2(vp.x * 0.22, vp.y * 0.12), 0.45)
+	_criar_vila(Vector2(vp.x * 0.78, vp.y * 0.88), 0.45)
 
 
 func _criar_rua(vp: Vector2) -> void:
