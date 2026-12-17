@@ -18,6 +18,14 @@ extends Control
 # Aponte para os TextureRect dos retratos do HUD, como o ícone superior e o inferior.
 @export var character_icon_paths: Array[NodePath] = []
 
+# Barra de XP e rótulo de nível.
+@export var xp_bar_path: NodePath
+@export var level_label_path: NodePath
+@export var xp_per_level: int = 100
+
+var xp: int = 0
+var level: int = 1
+
 var active_panel: Control
 var button_tweens: Dictionary = {}
 var panel_tweens: Dictionary = {}
@@ -49,6 +57,7 @@ func _ready() -> void:
 			option.pressed.connect(_select_character.bind(option))
 
 	_carregar_perfis()
+	_update_xp()
 
 
 func _connect_button(path: NodePath, action: Callable) -> void:
@@ -200,3 +209,21 @@ func _select_character(option: TextureButton) -> void:
 
 	# Fecha a janela após selecionar o personagem.
 	_close_active_panel()
+
+
+func add_xp(amount: int) -> void:
+	xp += amount
+	while xp >= xp_per_level and xp_per_level > 0:
+		xp -= xp_per_level
+		level += 1
+	_update_xp()
+
+
+func _update_xp() -> void:
+	var bar := get_node_or_null(xp_bar_path) as Range
+	if bar:
+		bar.max_value = xp_per_level
+		bar.value = xp
+	var label := get_node_or_null(level_label_path) as Label
+	if label:
+		label.text = "Nível %d" % level
