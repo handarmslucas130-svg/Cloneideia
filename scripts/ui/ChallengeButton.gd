@@ -17,6 +17,7 @@ func _ready() -> void:
 
 
 func _animate_button(target_scale: Vector2, target_color: Color) -> void:
+	pivot_offset = size / 2.0
 	if animation_tween and animation_tween.is_running():
 		animation_tween.kill()
 

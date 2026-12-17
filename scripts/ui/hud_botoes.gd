@@ -75,6 +75,7 @@ func _animate_button(
 	var button := buttons[index] as Control
 	if button == null:
 		return
+	button.pivot_offset = button.size / 2.0
 
 	if button_tweens.has(index) and button_tweens[index].is_running():
 		button_tweens[index].kill()

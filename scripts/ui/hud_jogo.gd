@@ -77,6 +77,7 @@ func _animate_button(button: Control) -> void:
 
 
 func _scale_button(button: Control, target: Vector2, duration: float) -> void:
+	button.pivot_offset = button.size / 2.0
 	if button_tweens.has(button):
 		var previous: Tween = button_tweens[button]
 		if previous and previous.is_running():
