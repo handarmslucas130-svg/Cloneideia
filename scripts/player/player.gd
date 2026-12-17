@@ -5,6 +5,7 @@ var speed := 120.0
 var interaction_area: Area2D
 var sprite: Sprite2D
 var _textures: Dictionary = {}
+var _idle_key := "down"
 
 func _ready() -> void:
 	interaction_area = Area2D.new()
@@ -24,8 +25,13 @@ func _ready() -> void:
 		"up": load("res://assets/generated/knight_up.png"),
 		"left": load("res://assets/generated/knight_left.png"),
 		"right": load("res://assets/generated/knight_right.png"),
+		"down_left": load("res://assets/generated/knight_down_left.png"),
+		"down_right": load("res://assets/generated/knight_down_right.png"),
+		"up_left": load("res://assets/generated/knight_up_left.png"),
+		"up_right": load("res://assets/generated/knight_up_right.png"),
 	}
-	sprite.texture = _textures["down"]
+	_idle_key = "down"
+	sprite.texture = _textures[_idle_key]
 
 func _physics_process(delta: float) -> void:
 	velocity = move_input.normalized() * speed if move_input.length() > 0.01 else Vector2.ZERO
@@ -37,12 +43,19 @@ func set_move_input(direction: Vector2) -> void:
 
 func _update_sprite_dir(vel: Vector2) -> void:
 	if vel.length() < 0.01:
+		if sprite and _textures.has(_idle_key):
+			sprite.texture = _textures[_idle_key]
 		return
 	var dir := "down"
-	if abs(vel.y) >= abs(vel.x):
+	if abs(vel.y) >= abs(vel.x) and abs(vel.x) < 0.3 * abs(vel.y):
 		dir = "down" if vel.y > 0 else "up"
-	else:
+	elif abs(vel.x) >= abs(vel.y) and abs(vel.y) < 0.3 * abs(vel.x):
 		dir = "right" if vel.x > 0 else "left"
+	else:
+		if vel.y > 0:
+			dir = "down_right" if vel.x > 0 else "down_left"
+		else:
+			dir = "up_right" if vel.x > 0 else "up_left"
 	if _textures.has(dir) and sprite:
 		sprite.texture = _textures[dir]
 
