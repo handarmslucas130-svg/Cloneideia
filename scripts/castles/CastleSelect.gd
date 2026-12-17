@@ -90,14 +90,14 @@ func _on_hold_timer_timeout() -> void:
 	popup.show()
 
 	popup.pivot_offset = popup.size / 2.0
-	popup.scale = Vector2(0.92, 0.92)
+	popup.scale = Vector2(0.08 * 0.92, 0.08 * 0.92)
 	popup.modulate.a = 0.0
 
 	popup_tween = create_tween()
 	popup_tween.set_parallel(true)
 	popup_tween.set_trans(Tween.TRANS_BACK)
 	popup_tween.set_ease(Tween.EASE_OUT)
-	popup_tween.tween_property(popup, "scale", Vector2.ONE, 0.18)
+	popup_tween.tween_property(popup, "scale", Vector2(0.08, 0.08), 0.18)
 	popup_tween.tween_property(popup, "modulate:a", 1.0, 0.18)
 
 
