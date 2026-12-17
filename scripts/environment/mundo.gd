@@ -107,6 +107,8 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 			castelo.castle_name = "Castelo %d" % (i + 1)
 			castelo.castle_level = min(10 + i * 10, 1000)
 			castelo.castle_owner = "Boss NPC"
+			castelo.castle_defense = 1000 + i * 50
+			castelo.castle_resources = "Minério"
 			castelo.popup_path = NodePath("HUD/CastlePopup")
 			castelo.add_to_group("interactable")
 			container.add_child(castelo)
