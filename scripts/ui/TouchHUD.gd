@@ -34,11 +34,17 @@ func _ready() -> void:
 	_update_scale()
 
 	_bind_pressed(attack_button_path, &"attack")
+	var attack_button := get_node_or_null(attack_button_path) as BaseButton
+	if attack_button:
+		attack_button.pressed.connect(_award_xp_attack)
 	_bind_pressed(jump_button_path, &"jump")
 	_bind_pressed(interact_button_path, &"interact")
 	_bind_pressed(potion_button_path, &"use_potion")
 
 	_bind_hold(mine_button_path, &"start_mining", &"stop_mining")
+	var mine_button := get_node_or_null(mine_button_path) as BaseButton
+	if mine_button:
+		mine_button.button_up.connect(_award_xp_mine)
 	_bind_hold(shield_button_path, &"start_defending", &"stop_defending")
 
 	_bind_panel(inventory_button_path, inventory_panel_path)
@@ -149,6 +155,22 @@ func _animate_button(
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(button, "scale", target_scale, duration)
+
+
+func _award_xp_attack() -> void:
+	_award_xp(5)
+
+
+func _award_xp_mine() -> void:
+	_award_xp(10)
+
+
+func _award_xp(amount: int) -> void:
+	var hud := get_parent()
+	if hud:
+		hud = hud.get_parent()
+	if hud and hud.has_method("add_xp"):
+		hud.add_xp(amount)
 
 
 func _update_scale() -> void:
