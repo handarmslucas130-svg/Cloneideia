@@ -16,5 +16,5 @@ script = ExtResource("2_combat")
 [node name="CastleCombatHUD" parent="." instance=ExtResource("1_hudscene")]
 unique_name_in_owner = true
 
-[node name="Player" type="Node2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="."]
 script = ExtResource("3_player")
