@@ -3,6 +3,7 @@ class_name CastleCombat
 
 const BossAI = preload("res://scripts/ai/boss_ai.gd")
 const CommonRoster = preload("res://scripts/characters/common_roster.gd")
+const TeamManager = preload("res://scripts/team/team_manager.gd")
 
 @onready var hud: CastleCombatHUD = %CastleCombatHUD
 @onready var player: Node2D = $Player
@@ -27,6 +28,9 @@ func _on_skill_requested(skill_index: int) -> void:
 
 func _on_challenge_requested() -> void:
 	challenge_button.set_challenge_available(false)
+	var player_team := TeamManager.new()
+	for p in CommonRoster.gerar(4):
+		player_team.adicionar(p)
 	var time_adversario := CommonRoster.gerar(4)
 	var analise := boss_ai.analisar_time(time_adversario)
 	var f := FileAccess.open("res://data/habilidades.json", FileAccess.READ)

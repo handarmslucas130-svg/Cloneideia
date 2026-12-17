@@ -1,5 +1,7 @@
 extends Control
 
+const TeamManager = preload("res://scripts/team/team_manager.gd")
+
 @export var shop_button_path: NodePath
 @export var settings_button_path: NodePath
 @export var character_button_paths: Array[NodePath] = []
@@ -216,6 +218,13 @@ func _select_character(option: TextureButton) -> void:
 		var icon := get_node_or_null(path) as TextureRect
 		if icon:
 			icon.texture = selected_texture
+
+	# Adiciona o personagem selecionado ao time (max 4).
+	var tm := TeamManager.new()
+	var time: Array = get_meta("time", [])
+	tm.time = time
+	tm.adicionar(option.tooltip_text)
+	set_meta("time", tm.time)
 
 	# Fecha a janela após selecionar o personagem.
 	_close_active_panel()
