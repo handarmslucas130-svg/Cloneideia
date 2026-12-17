@@ -86,6 +86,12 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 		var body := _criar_sprite("res://assets/tilesets/terreno/muro_de_pedra.png", pos, 0.5)
 		if body:
 			container.add_child(body)
+	# walls
+	for i in range(3):
+		var pos := origin + Vector2(rng.randf_range(40, CHUNK_SIZE.x - 40), rng.randf_range(40, CHUNK_SIZE.y - 40))
+		var wall := _criar_sprite("res://assets/generated/wall.png", pos, 0.25)
+		if wall:
+			container.add_child(wall)
 	# village
 	var vila_pos := origin + Vector2(CHUNK_SIZE.x * 0.5, CHUNK_SIZE.y * 0.5)
 	var vila := _criar_vila(vila_pos, 0.15)
