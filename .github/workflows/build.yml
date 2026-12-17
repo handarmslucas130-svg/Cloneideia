@@ -30,15 +30,29 @@ jobs:
           include-templates: true
           cache: true
 
+      - name: Prepare Android debug keystore
+        run: |
+          mkdir -p "$HOME/.local/share/godot/keystores"
+          KEYSTORE="$HOME/.local/share/godot/keystores/debug.keystore"
+          if [ ! -f "$KEYSTORE" ]; then
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE" \
+              -storepass android -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Configure Godot editor settings
         run: |
           mkdir -p ~/.config/godot
+          KEYSTORE="$HOME/.local/share/godot/keystores/debug.keystore"
           cat > ~/.config/godot/editor_settings-4.4.tres <<EOF
           [gd_resource type="EditorSettings" load_steps=2 format=3]
 
           [resource]
-          export/android/debug_keystore = ""
-          export/android/debug_keystore_pass = ""
+          export/android/debug_keystore = "$KEYSTORE"
+          export/android/debug_keystore_pass = "android"
           export/android/java_sdk_path = "$JAVA_HOME"
           export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
           EOF

@@ -30,7 +30,6 @@ func _ready() -> void:
 	box.add_child(bar_sp)
 
 	add_child(sistema)
-	await sistema.ready
 	usuario.nome = "Herói"
 	usuario.nivel = 40
 	alvo.nome = "Inimigo"

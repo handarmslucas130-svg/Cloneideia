@@ -3,11 +3,12 @@ class_name CastleCombat
 
 @onready var hud: CastleCombatHUD = %CastleCombatHUD
 @onready var player: Node2D = $Player
-@onready var challenge_button: Button = %ChallengeButton
+@onready var challenge_button: Button = null
 
 func _ready() -> void:
 	if hud:
 		hud.skill_requested.connect(_on_skill_requested)
+		challenge_button = hud.get_node_or_null("%ChallengeButton")
 	if challenge_button:
 		challenge_button.challenge_requested.connect(_on_challenge_requested)
 
