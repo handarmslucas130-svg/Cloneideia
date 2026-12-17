@@ -29,5 +29,6 @@ static func gerar(quantidade: int = 50) -> Array:
 			"sor": 6.0 + rng.randf() * 4.0,
 			"cri": 3.0 + rng.randf() * 2.0,
 			"habilidades_max": 4,
+			"habilidades": [],
 		})
 	return lista

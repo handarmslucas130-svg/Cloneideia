@@ -37,13 +37,16 @@ func _ready() -> void:
 	var sheet: Texture2D = load(classe.sprite_sheet)
 	var largura := sheet.get_width() / 4.0
 	var altura := sheet.get_height() / 2.0
-	for i in classe.habilidades.size():
+	var habilidades := classe.habilidades
+	if habilidades.size() > 4:
+		habilidades = habilidades.slice(0, 4)
+	for i in habilidades.size():
 		var icone := AtlasTexture.new()
 		icone.atlas = sheet
 		icone.region = Rect2((i % 4) * largura, (i / 4) * altura, largura, altura)
 		var botao := AbilityButton.new()
 		add_child(botao)
-		botao.setup(classe.habilidades[i], icone, usuario, sistema, alvo)
+		botao.setup(habilidades[i], icone, usuario, sistema, alvo)
 		botao.habilidade_usada.connect(_ao_usar)
 
 
