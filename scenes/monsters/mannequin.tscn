@@ -6,4 +6,4 @@
 script = ExtResource("1_man")
 
 [node name="Sprite" type="Sprite2D" parent="."]
-scale = Vector2(2,2)
+scale = Vector2(1,1)
