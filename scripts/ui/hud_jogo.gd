@@ -38,6 +38,11 @@ func _ready() -> void:
 	for path in character_button_paths:
 		_connect_button(path, _open_character_panel)
 
+	for path in character_icon_paths:
+		var icon := get_node_or_null(path) as Control
+		if icon:
+			icon.gui_input.connect(_on_character_icon_input.bind(icon))
+
 	for path in close_button_paths:
 		_connect_button(path, _close_active_panel)
 
@@ -227,3 +232,8 @@ func _update_xp() -> void:
 	var label := get_node_or_null(level_label_path) as Label
 	if label:
 		label.text = "Nível %d" % level
+
+
+func _on_character_icon_input(event: InputEvent, _icon: Control) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_open_character_panel()
