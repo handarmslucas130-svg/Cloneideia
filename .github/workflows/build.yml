@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main, "freebuff/**"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-mono: false
+
+      - name: Import project
+        run: godot --headless --path . --import
+
+      - name: Headless check
+        run: bash tools/quality/checar.sh
+
+      - name: Build Linux
+        run: |
+          mkdir -p builds/linux
+          godot --headless --path . --export-release "Linux" builds/linux/Ideia.x86_64
+
+      - name: Upload Linux build
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-build
+          path: builds/linux/Ideia.x86_64
+
+      - name: Build Android
+        run: |
+          mkdir -p builds/android
+          godot --headless --path . --export-debug "Android" builds/android/Ideia.apk
+
+      - name: Upload Android build
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build
+          path: builds/android/Ideia.apk
