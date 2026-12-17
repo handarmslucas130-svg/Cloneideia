@@ -13,6 +13,7 @@ var alvo: CharacterStats
 var _recarga: float = 0.0
 var _overlay: TextureProgressBar
 var _label_tempo: Label
+var _tween: Tween
 
 func setup(p_hab: Dictionary, icone: Texture2D, p_usuario: CharacterStats,
 		p_sistema: AbilitySystem, p_alvo: CharacterStats) -> void:
@@ -61,9 +62,11 @@ func _ao_pressionar() -> void:
 	if resultado.is_empty(): return # sem MP/SP ou nível insuficiente
 	_recarga = float(hab.cooldown)
 	pivot_offset = size / 2.0
-	var t := create_tween() # pulso ao usar
-	t.tween_property(self, "scale", Vector2(1.15, 1.15), 0.07)
-	t.tween_property(self, "scale", Vector2.ONE, 0.12)
+	if _tween and _tween.is_running():
+		_tween.kill()
+	_tween = create_tween() # pulso ao usar
+	_tween.tween_property(self, "scale", Vector2(1.15, 1.15), 0.07)
+	_tween.tween_property(self, "scale", Vector2.ONE, 0.12)
 	habilidade_usada.emit(resultado)
 
 func _process(delta: float) -> void:
@@ -73,9 +76,11 @@ func _process(delta: float) -> void:
 	_overlay.value = _recarga # véu radial esvazia = animação de recarga
 	_label_tempo.text = "%.0f" % ceil(_recarga) if _recarga > 0.0 else ""
 	if _recarga == 0.0:
-		var t := create_tween() # brilho quando fica pronta
-		t.tween_property(self, "modulate", Color(1.8, 1.8, 1.8), 0.08)
-		t.tween_property(self, "modulate", Color.WHITE, 0.2)
+		if _tween and _tween.is_running():
+			_tween.kill()
+		_tween = create_tween() # brilho quando fica pronta
+		_tween.tween_property(self, "modulate", Color(1.8, 1.8, 1.8), 0.08)
+		_tween.tween_property(self, "modulate", Color.WHITE, 0.2)
 	_atualizar_estado()
 
 func _atualizar_estado() -> void:

@@ -6,6 +6,7 @@ var _stat: String = "hp"
 var _color: Color = Color.GREEN
 var _low_color: Color = Color.RED
 var _label: Label
+var _tween: Tween
 
 
 func _ready() -> void:
@@ -57,8 +58,10 @@ func _current() -> float:
 
 func _on_changed() -> void:
 	var target := _current()
-	var tween := create_tween()
-	tween.tween_property(self, "value", target, 0.25)
+	if _tween and _tween.is_running():
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "value", target, 0.25)
 	_update_color()
 	_update_text()
 

@@ -57,9 +57,12 @@ func receber_dano(valor: float) -> float:
 	return final
 
 func regenerar(delta: float, mp_s: float = 2.0, sp_s: float = 5.0) -> void:
+	var mp_antes := mp
+	var sp_antes := sp
 	mp = clampf(mp + mp_s * delta, 0.0, mp_max)
 	sp = clampf(sp + sp_s * delta, 0.0, sp_max)
-	changed.emit()
+	if mp != mp_antes or sp != sp_antes:
+		changed.emit()
 
 func rolar_critico() -> bool:
 	return randf() * 100.0 < cri + sor * 0.2 # CRI + bônus de SOR

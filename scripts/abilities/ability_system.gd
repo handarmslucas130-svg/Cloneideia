@@ -8,7 +8,16 @@ var classes: Array = []
 
 func _ready() -> void:
 	var f := FileAccess.open("res://data/habilidades.json", FileAccess.READ)
-	classes = JSON.parse_string(f.get_as_text())
+	if f == null:
+		push_error("Não foi possível abrir habilidades.json")
+		classes = []
+		return
+	var parsed = JSON.parse_string(f.get_as_text())
+	if parsed is Array:
+		classes = parsed
+	else:
+		push_error("JSON de habilidades inválido")
+		classes = []
 
 func get_classe(id: int) -> Dictionary:
 	for c in classes:

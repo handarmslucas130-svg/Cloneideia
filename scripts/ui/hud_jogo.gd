@@ -20,6 +20,7 @@ extends Control
 
 var active_panel: Control
 var button_tweens: Dictionary = {}
+var panel_tweens: Dictionary = {}
 
 
 func _ready() -> void:
@@ -119,7 +120,10 @@ func _toggle_panel(path: NodePath) -> void:
 	panel.scale = Vector2(0.94, 0.94)
 	panel.modulate.a = 0.0
 
+	if panel_tweens.has(panel) and panel_tweens[panel].is_running():
+		panel_tweens[panel].kill()
 	var tween := create_tween()
+	panel_tweens[panel] = tween
 	tween.set_parallel(true)
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_OUT)
@@ -131,7 +135,10 @@ func _hide_panel(panel: Control) -> void:
 	if not is_instance_valid(panel):
 		return
 
+	if panel_tweens.has(panel) and panel_tweens[panel].is_running():
+		panel_tweens[panel].kill()
 	var tween := create_tween()
+	panel_tweens[panel] = tween
 	tween.set_parallel(true)
 	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.set_ease(Tween.EASE_IN)
