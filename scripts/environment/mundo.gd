@@ -108,14 +108,21 @@ func _gerar_chunk(coord: Vector2i) -> Node2D:
 		road.position = origin + Vector2(CHUNK_SIZE.x * 0.5, CHUNK_SIZE.y * 0.5)
 		road.scale = Vector2(CHUNK_SIZE.x / float(road_tex.get_width()), 0.35)
 		container.add_child(road)
-	# water
+	# water (solid)
 	var water_tex: Texture2D = load("res://assets/generated/water.png")
 	if water_tex:
-		var water := Sprite2D.new()
-		water.texture = water_tex
-		water.position = origin + Vector2(CHUNK_SIZE.x * 0.25, CHUNK_SIZE.y * 0.75)
-		water.scale = Vector2.ONE * 1.5
-		container.add_child(water)
+		var water_body := StaticBody2D.new()
+		water_body.position = origin + Vector2(CHUNK_SIZE.x * 0.25, CHUNK_SIZE.y * 0.75)
+		var water_sprite := Sprite2D.new()
+		water_sprite.texture = water_tex
+		water_sprite.scale = Vector2.ONE * 1.5
+		water_body.add_child(water_sprite)
+		var water_shape := CollisionShape2D.new()
+		var water_rect := RectangleShape2D.new()
+		water_rect.size = water_tex.get_size() * 1.5
+		water_shape.shape = water_rect
+		water_body.add_child(water_shape)
+		container.add_child(water_body)
 	# trees
 	for i in range(12):
 		var pos := origin + Vector2(rng.randf_range(40, CHUNK_SIZE.x - 40), rng.randf_range(40, CHUNK_SIZE.y - 40))
