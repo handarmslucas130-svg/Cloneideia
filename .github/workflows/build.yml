@@ -5,6 +5,9 @@ on:
     branches: [main, "freebuff/**"]
   pull_request:
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,17 +26,6 @@ jobs:
 
       - name: Headless check
         run: bash tools/quality/checar.sh
-
-      - name: Build Linux
-        run: |
-          mkdir -p builds/linux
-          godot --headless --path . --export-release "Linux" builds/linux/Ideia.x86_64
-
-      - name: Upload Linux build
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-build
-          path: builds/linux/Ideia.x86_64
 
       - name: Build Android
         run: |
