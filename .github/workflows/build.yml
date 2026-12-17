@@ -67,6 +67,17 @@ jobs:
         run: |
           mkdir -p builds/android
           godot --headless --path . --export-debug "Android" builds/android/Ideia.apk
+          BUILD_TOOLS=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/* | sort -V | tail -1)
+          if ! "$BUILD_TOOLS/apksigner" verify builds/android/Ideia.apk >/dev/null 2>&1; then
+            "$BUILD_TOOLS/apksigner" sign \
+              --ks "$HOME/.local/share/godot/keystores/debug.keystore" \
+              --ks-key-alias androiddebugkey \
+              --ks-pass pass:android \
+              --key-pass pass:android \
+              --out builds/android/Ideia-signed.apk builds/android/Ideia.apk
+            mv builds/android/Ideia-signed.apk builds/android/Ideia.apk
+          fi
+          "$BUILD_TOOLS/apksigner" verify builds/android/Ideia.apk
 
       - name: Upload Android build
         uses: actions/upload-artifact@v5
